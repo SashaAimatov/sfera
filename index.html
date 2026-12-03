@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sfera — Aimatov Silver Group</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#111827" />
+  <style>
+    :root {
+      --bg: #111827;
+      --surface: rgba(24, 34, 52, 0.72);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --danger: #ef4444;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, var(--accent-soft), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(88, 101, 242, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    button, input, textarea, select { font-family: inherit; color: var(--text); }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.18s ease;
+    }
+
+    .btn:hover { border-color: var(--accent); }
+    .btn.active, .btn.primary {
+      background: var(--accent);
+      color: #09110e;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .btn.danger-active {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    .container { max-width: 860px; margin: 24px auto; padding: 0 16px 64px; }
+    .card { padding: 18px; margin-bottom: 16px; }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .col { display: flex; flex-direction: column; gap: 10px; }
+
+    input, textarea, select {
+      width: 100%;
+      background: rgba(17, 24, 39, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .post-img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .muted { color: var(--muted); font-size: 13px; }
+    .hidden { display: none !important; }
+
+    .color-swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .color-swatch.selected { border-color: #ffffff; transform: scale(1.08); }
+
+    .chat-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 14px;
+      min-height: 440px;
+    }
+    @media (max-width: 700px) {
+      .chat-layout { grid-template-columns: 1fr; }
+    }
+
+    .chat-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .chat-item:hover, .chat-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .msg-box {
+      max-height: 300px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 0;
+    }
+
+    .msg {
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      max-width: 80%;
+    }
+    .msg.mine {
+      align-self: flex-end;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img id="appLogo" src="./logo.svg" alt="Sfera" class="brand-logo" />
+      <span>Sfera</span>
+    </div>
+
+    <nav class="nav">
+      <button class="btn active" data-tab="feed" onclick="switchTab('feed')">Лента</button>
+      <button class="btn" data-tab="search" onclick="switchTab('search')">Поиск людей</button>
+      <button class="btn" data-tab="chats" onclick="switchTab('chats')">Чаты и группы</button>
+      <button class="btn" data-tab="profile" onclick="switchTab('profile')">Профиль</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="authCard" class="glass card">
+      <h3 style="margin-bottom: 10px;">Вход в Sfera</h3>
+      <div class="row">
+        <input id="loginUsername" placeholder="Введите username (например, sasha)" />
+        <input id="loginFullName" placeholder="Имя (необязательно)" />
+        <button class="btn primary" onclick="loginUser()">Войти</button>
+      </div>
+    </section>
+
+    <section id="tab-feed" class="tab-section">
+      <div class="glass card col">
+        <textarea id="postContent" rows="2" placeholder="Что нового в Sfera?"></textarea>
+        <div class="row">
+          <input id="postImageFile" type="file" accept="image/*" style="max-width: 280px;" />
+          <button class="btn primary" onclick="publishPost()">Опубликовать</button>
+        </div>
+      </div>
+      <div id="postsList"></div>
+    </section>
+
+    <section id="tab-search" class="tab-section hidden">
+      <div class="glass card col">
+        <h3>Поиск пользователей</h3>
+        <p class="muted">Находит всех зарегистрированных пользователей — даже тех, у кого нет постов.</p>
+        <div class="row">
+          <input id="searchInput" placeholder="Имя или @username..." oninput="searchUsers()" />
+          <button class="btn" onclick="searchUsers()">Найти</button>
+        </div>
+        <div id="searchResults" class="col" style="margin-top: 8px;"></div>
+      </div>
+    </section>
+
+    <section id="tab-chats" class="tab-section hidden">
+      <div class="glass card">
+        <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
+          <h3>Сообщения</h3>
+          <button class="btn primary" onclick="toggleGroupCreator()">Создать группу</button>
+        </div>
+
+        <div id="groupCreator" class="glass card hidden" style="background: rgba(17,24,39,0.85);">
+          <h4 style="margin-bottom: 8px;">Новая группа</h4>
+          <div class="col">
+            <input id="groupTitleInput" placeholder="Название группы" />
+            <div id="groupMembersList" class="col"></div>
+            <button class="btn primary" onclick="createGroup()">Создать</button>
+          </div>
+        </div>
+
+        <div class="chat-layout">
+          <div id="chatsList" class="col"></div>
+          <div class="col" style="justify-content: space-between;">
+            <div>
+              <h4 id="activeChatTitle" style="margin-bottom: 8px;">Выберите чат</h4>
+              <div id="messagesBox" class="msg-box"></div>
+            </div>
+            <div class="row">
+              <input id="messageInput" placeholder="Написать сообщение..." />
+              <button class="btn primary" onclick="sendChatMessage()">Отправить</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-profile" class="tab-section hidden">
+      <div class="glass card col">
+        <h3>Профиль и настройки</h3>
+        <div class="row">
+          <img id="profileAvatarPreview" class="avatar" src="" alt="Аватар" />
+          <div>
+            <div id="profileUsernameLabel" style="font-weight: 700;">—</div>
+            <div class="muted">Aimatov Silver Group</div>
+          </div>
+        </div>
+
+        <label class="muted">Имя</label>
+        <input id="profileFullName" placeholder="Ваше имя" />
+
+        <label class="muted">О себе</label>
+        <textarea id="profileBio" rows="2" placeholder="Коротко о себе"></textarea>
+
+        <label class="muted">Аватар (загружается в ваш Google Drive)</label>
+        <input id="profileAvatarFile" type="file" accept="image/*" onchange="uploadAvatar(this)" />
+
+        <label class="muted">Акцентный цвет приложения</label>
+        <div class="row" id="accentSwatches">
+          <button class="color-swatch" style="background:#10b981;" onclick="pickAccent('#10b981', this)" title="Изумрудный"></button>
+          <button class="color-swatch" style="background:#5865f2;" onclick="pickAccent('#5865f2', this)" title="Индиго"></button>
+          <button class="color-swatch" style="background:#f59e0b;" onclick="pickAccent('#f59e0b', this)" title="Янтарный"></button>
+          <button class="color-swatch" style="background:#ec4899;" onclick="pickAccent('#ec4899', this)" title="Розовый"></button>
+          <button class="color-swatch" style="background:#06b6d4;" onclick="pickAccent('#06b6d4', this)" title="Бирюзовый"></button>
+        </div>
+
+        <div class="row" style="margin-top: 8px;">
+          <button class="btn primary" onclick="saveProfile()">Сохранить настройки</button>
+          <button class="btn" onclick="enablePushNotifications()">Включить уведомления на телефон</button>
+        </div>
+        <div id="pushStatus" class="muted"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_URL = localStorage.getItem("sfera_api_url") || "https://sfera-server.onrender.com";
+
+    let currentUser = JSON.parse(localStorage.getItem("sfera_user") || "null");
+    let activeChatId = null;
+    let selectedAccent = localStorage.getItem("sfera_accent") || "#10b981";
+    let currentAvatarUrl = "";
+
+    function applyAccent(hex) {
+      selectedAccent = hex;
+      document.documentElement.style.setProperty("--accent", hex);
+      document.documentElement.style.setProperty("--accent-soft", hex + "29");
+      localStorage.setItem("sfera_accent", hex);
+      document.querySelectorAll(".color-swatch").forEach((el) => {
+        el.classList.toggle("selected", el.style.backgroundColor && rgbToHex(el.style.backgroundColor) === hex.toLowerCase());
+      });
+    }
+
+    function rgbToHex(rgb) {
+      const m = rgb.match(/\d+/g);
+      if (!m || m.length < 3) return "";
+      return "#" + m.slice(0, 3).map((n) => Number(n).toString(16).padStart(2, "0")).join("");
+    }
+
+    function pickAccent(hex, btn) {
+      applyAccent(hex);
+      document.querySelectorAll(".color-swatch").forEach((b) => b.classList.remove("selected"));
+      if (btn) btn.classList.add("selected");
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-section").forEach((s) => s.classList.add("hidden"));
+      document.getElementById("tab-" + tab).classList.remove("hidden");
+      document.querySelectorAll(".nav .btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+
+      if (tab === "feed") loadPosts();
+      if (tab === "search") searchUsers();
+      if (tab === "chats") loadChats();
+      if (tab === "profile") fillProfileForm();
+    }
+
+    function renderAuthState() {
+      const authCard = document.getElementById("authCard");
+      if (currentUser) {
+        authCard.classList.add("hidden");
+        if (currentUser.accent_color) applyAccent(currentUser.accent_color);
+        currentAvatarUrl = currentUser.avatar_url || "";
+        fillProfileForm();
+      } else {
+        authCard.classList.remove("hidden");
+      }
+    }
+
+    async function loginUser() {
+      const username = document.getElementById("loginUsername").value.trim();
+      const fullName = document.getElementById("loginFullName").value.trim();
+      if (!username) return alert("Введите username");
+
+      const res = await fetch(`${API_URL}/auth/session`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, full_name: fullName || null }),
+      });
+      if (!res.ok) return alert("Ошибка входа");
+      currentUser = await res.json();
+      localStorage.setItem("sfera_user", JSON.stringify(currentUser));
+      renderAuthState();
+      loadPosts();
+    }
+
+    async function uploadFile(file, isAvatar = false) {
+      const form = new FormData();
+      form.append("file", file);
+      const res = await fetch(`${API_URL}/upload?is_avatar=${isAvatar}`, {
+        method: "POST",
+        body: form,
+      });
+      if (!res.ok) throw new Error("Ошибка загрузки файла");
+      const data = await res.json();
+      return data.url;
+    }
+
+    async function publishPost() {
+      if (!currentUser) return alert("Сначала войдите в аккаунт");
+      const content = document.getElementById("postContent").value.trim();
+      const fileInput = document.getElementById("postImageFile");
+      let imageUrl = "";
+
+      if (fileInput.files[0]) {
+        imageUrl = await uploadFile(fileInput.files[0], false);
+      }
+      if (!content && !imageUrl) return alert("Напишите текст или выберите фото");
+
+      const res = await fetch(`${API_URL}/posts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          user_id: currentUser.id,
+          content,
+          image_url: imageUrl,
+        }),
+      });
+      if (res.ok) {
+        document.getElementById("postContent").value = "";
+        fileInput.value = "";
+        loadPosts();
+      }
+    }
+
+    async function loadPosts() {
+      const uid = currentUser ? `?user_id=${currentUser.id}` : "";
+      const res = await fetch(`${API_URL}/posts${uid}`);
+      const posts = await res.json();
+      const box = document.getElementById("postsList");
+      box.innerHTML = "";
+
+      for (const p of posts) {
+        const likeActive = p.user_reaction === 1 ? "primary" : "";
+        const dislikeActive = p.user_reaction === -1 ? "danger-active" : "";
+        const commentsHtml = (p.comments || [])
+          .map((c) => `<div class="muted" style="margin-top:4px;"><b>${escapeHtml(c.full_name || c.username)}:</b> ${escapeHtml(c.text)}</div>`)
+          .join("");
+
+        const el = document.createElement("div");
+        el.className = "glass card";
+        el.innerHTML = `
+          <div class="row" style="margin-bottom: 10px;">
+            <img class="avatar" src="${p.avatar_url || ""}" alt="" />
+            <div>
+              <div style="font-weight: 600;">${escapeHtml(p.full_name || p.username)}</div>
+              <div class="muted">@${escapeHtml(p.username)}</div>
+            </div>
+          </div>
+          <div>${escapeHtml(p.content)}</div>
+          ${p.image_url ? `<img class="post-img" src="${p.image_url}" alt="" />` : ""}
+          <div class="row" style="margin-top: 12px;">
+            <button class="btn ${likeActive}" onclick="reactPost(${p.id}, 1)">Лайк (${p.likes_count})</button>
+            <button class="btn ${dislikeActive}" onclick="reactPost(${p.id}, -1)">Дизлайк (${p.dislikes_count})</button>
+          </div>
+          <div style="margin-top: 10px;">${commentsHtml}</div>
+          <div class="row" style="margin-top: 10px;">
+            <input id="comment-input-${p.id}" placeholder="Написать комментарий..." />
+            <button class="btn" onclick="sendComment(${p.id})">Отправить</button>
+          </div>
+        `;
+        box.appendChild(el);
+      }
+    }
+
+    async function reactPost(postId, value) {
+      if (!currentUser) return alert("Сначала войдите в аккаунт");
+      await fetch(`${API_URL}/posts/${postId}/react`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: currentUser.id, value }),
+      });
+      loadPosts();
+    }
+
+    async function sendComment(postId) {
+      if (!currentUser) return alert("Сначала войдите в аккаунт");
+      const input = document.getElementById(`comment-input-${postId}`);
+      const text = input.value.trim();
+      if (!text) return;
+
+      const res = await fetch(`${API_URL}/posts/${postId}/comments`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: currentUser.id, text }),
+      });
+      if (res.ok) {
+        input.value = "";
+        loadPosts();
+      }
+    }
+
+    async function searchUsers() {
+      const q = document.getElementById("searchInput").value.trim();
+      const res = await fetch(`${API_URL}/users/search?q=${encodeURIComponent(q)}`);
+      const users = await res.json();
+      const container = document.getElementById("searchResults");
+      container.innerHTML = "";
+
+      for (const u of users) {
+        const div = document.createElement("div");
+        div.className = "glass card row";
+        div.style.justifyContent = "space-between";
+        div.innerHTML = `
+          <div class="row">
+            <img class="avatar" src="${u.avatar_url || ""}" alt="" />
+            <div>
+              <div style="font-weight: 600;">${escapeHtml(u.full_name || u.username)}</div>
+              <div class="muted">@${escapeHtml(u.username)} ${u.bio ? "— " + escapeHtml(u.bio) : ""}</div>
+            </div>
+          </div>
+          ${currentUser && currentUser.id !== u.id
+            ? `<button class="btn" onclick="startDirectChat(${u.id})">Написать</button>`
+            : ""}
+        `;
+        container.appendChild(div);
+      }
+    }
+
+    async function startDirectChat(otherUserId) {
+      if (!currentUser) return alert("Войдите в аккаунт");
+      const res = await fetch(`${API_URL}/chats/direct`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_a: currentUser.id, user_b: otherUserId }),
+      });
+      const data = await res.json();
+      switchTab("chats");
+      await loadChats();
+      openChat(data.chat_id, "Личный чат");
+    }
+
+    async function toggleGroupCreator() {
+      const box = document.getElementById("groupCreator");
+      box.classList.toggle("hidden");
+      if (!box.classList.contains("hidden")) {
+        const res = await fetch(`${API_URL}/users/search?q=`);
+        const users = await res.json();
+        const list = document.getElementById("groupMembersList");
+        list.innerHTML = users
+          .filter((u) => !currentUser || u.id !== currentUser.id)
+          .map((u) => `
+            <label class="row" style="cursor:pointer;">
+              <input type="checkbox" class="group-member-cb" value="${u.id}" style="width:auto;" />
+              <span>${escapeHtml(u.full_name || u.username)} (@${escapeHtml(u.username)})</span>
+            </label>
+          `).join("");
+      }
+    }
+
+    async function createGroup() {
+      if (!currentUser) return alert("Войдите в аккаунт");
+      const title = document.getElementById("groupTitleInput").value.trim();
+      const memberIds = Array.from(document.querySelectorAll(".group-member-cb:checked")).map((cb) => Number(cb.value));
+      if (!title) return alert("Введите название группы");
+
+      const res = await fetch(`${API_URL}/chats/group`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, creator_id: currentUser.id, member_ids: memberIds }),
+      });
+      if (res.ok) {
+        const created = await res.json();
+        document.getElementById("groupTitleInput").value = "";
+        document.getElementById("groupCreator").classList.add("hidden");
+        await loadChats();
+        openChat(created.chat_id, created.title);
+      }
+    }
+
+    async function loadChats() {
+      if (!currentUser) return;
+      const res = await fetch(`${API_URL}/chats/${currentUser.id}`);
+      const chats = await res.json();
+      const list = document.getElementById("chatsList");
+      list.innerHTML = "";
+
+      for (const c of chats) {
+        const item = document.createElement("div");
+        item.className = "chat-item" + (c.id === activeChatId ? " active" : "");
+        item.innerHTML = `
+          <div style="font-weight: 600;">${escapeHtml(c.display_title)} ${c.is_group ? `<span class="muted">(${c.members.length})</span>` : ""}</div>
+          <div class="muted">${escapeHtml(c.last_message || "Нет сообщений")}</div>
+        `;
+        item.onclick = () => openChat(c.id, c.display_title);
+        list.appendChild(item);
+      }
+    }
+
+    async function openChat(chatId, title) {
+      activeChatId = chatId;
+      document.getElementById("activeChatTitle").textContent = title;
+      const res = await fetch(`${API_URL}/chats/${chatId}/messages`);
+      const msgs = await res.json();
+      const box = document.getElementById("messagesBox");
+      box.innerHTML = "";
+
+      for (const m of msgs) {
+        const div = document.createElement("div");
+        div.className = "msg" + (currentUser && m.sender_id === currentUser.id ? " mine" : "");
+        div.innerHTML = `
+          <div class="muted" style="font-size:11px;">${escapeHtml(m.full_name || m.username)}</div>
+          <div>${escapeHtml(m.text)}</div>
+        `;
+        box.appendChild(div);
+      }
+      box.scrollTop = box.scrollHeight;
+      loadChats();
+    }
+
+    async function sendChatMessage() {
+      if (!currentUser || !activeChatId) return alert("Выберите чат и войдите в аккаунт");
+      const input = document.getElementById("messageInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const res = await fetch(`${API_URL}/chats/${activeChatId}/messages`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sender_id: currentUser.id, text }),
+      });
+      if (res.ok) {
+        input.value = "";
+        const title = document.getElementById("activeChatTitle").textContent;
+        openChat(activeChatId, title);
+      }
+    }
+
+    function fillProfileForm() {
+      if (!currentUser) return;
+      document.getElementById("profileUsernameLabel").textContent = "@" + currentUser.username;
+      document.getElementById("profileFullName").value = currentUser.full_name || "";
+      document.getElementById("profileBio").value = currentUser.bio || "";
+      currentAvatarUrl = currentUser.avatar_url || "";
+      document.getElementById("profileAvatarPreview").src = currentAvatarUrl || "";
+      applyAccent(currentUser.accent_color || selectedAccent);
+    }
+
+    async function uploadAvatar(input) {
+      if (!input.files[0]) return;
+      currentAvatarUrl = await uploadFile(input.files[0], true);
+      document.getElementById("profileAvatarPreview").src = currentAvatarUrl;
+    }
+
+    async function saveProfile() {
+      if (!currentUser) return alert("Войдите в аккаунт");
+      const res = await fetch(`${API_URL}/users/${currentUser.id}/profile`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          full_name: document.getElementById("profileFullName").value.trim(),
+          bio: document.getElementById("profileBio").value.trim(),
+          avatar_url: currentAvatarUrl,
+          accent_color: selectedAccent,
+        }),
+      });
+      if (res.ok) {
+        currentUser = await res.json();
+        localStorage.setItem("sfera_user", JSON.stringify(currentUser));
+        applyAccent(currentUser.accent_color || selectedAccent);
+        alert("Настройки сохранены");
+      }
+    }
+
+    function urlBase64ToUint8Array(base64String) {
+      const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+      const rawData = window.atob(base64);
+      const outputArray = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; ++i) outputArray[i] = rawData.charCodeAt(i);
+      return outputArray;
+    }
+
+    async function enablePushNotifications() {
+      const statusEl = document.getElementById("pushStatus");
+      if (!currentUser) return alert("Сначала войдите в аккаунт");
+      if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+        statusEl.textContent = "Ваш браузер не поддерживает Web Push.";
+        return;
+      }
+
+      const permission = await Notification.requestPermission();
+      if (permission !== "granted") {
+        statusEl.textContent = "Уведомления не разрешены.";
+        return;
+      }
+
+      const keyRes = await fetch(`${API_URL}/push/vapid-public-key`);
+      const { public_key } = await keyRes.json();
+      if (!public_key) {
+        statusEl.textContent = "На сервере не задан VAPID_PUBLIC_KEY.";
+        return;
+      }
+
+      const reg = await navigator.serviceWorker.ready;
+      const sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(public_key),
+      });
+
+      const subJson = sub.toJSON();
+      await fetch(`${API_URL}/push/subscribe`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          user_id: currentUser.id,
+          endpoint: subJson.endpoint,
+          p256dh: subJson.keys.p256dh,
+          auth: subJson.keys.auth,
+        }),
+      });
+      statusEl.textContent = "Фоновые уведомления включены!";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    applyAccent(selectedAccent);
+    renderAuthState();
+    loadPosts();
+  </script>
+</body>
+</html>
