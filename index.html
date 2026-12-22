@@ -1,258 +1,206 @@
 <!DOCTYPE html>
 <html lang="ru" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SFERA — Одна сфера. Миллион историй.</title>
-    <link rel="icon" type="image/svg+xml" href="./logo.svg">
-    <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" content="#10B981">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            --accent: #10B981;
-            --accent-violet: #8294FF;
-            --accent-sky: #38BDF8;
-            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>SFERA 2.0 — Одна сфера. Миллион историй.</title>
+<link rel="icon" type="image/svg+xml" href="./logo.svg">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#47765A">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --accent: #47765A;
+    --accent-violet: #91B69A;
+    --accent-sky: #A2AA9F;
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --kb: 0px;
+    --winter-snow: rgba(255,255,255,0.75);
+    --winter-frost: rgba(145,182,154,0.18);
+    --winter-glow: rgba(145,182,154,0.35);
+}
+[data-theme="light"] {
+    --bg-outer: #E9E2D4; --bg-app: #F2EBDD; --bg-card: #FFFCF6; --bg-card-subtle: #E9E2D4;
+    --bg-input: #E9E2D4; --bg-glass: rgba(242,235,221,0.95); --bg-sheet: #FFFCF6;
+    --border-subtle: #DED8CA; --border-card: rgba(29,43,35,0.08);
+    --text-primary: #1D2B23; --text-secondary: #817F72; --text-muted: #A6A294;
+    --shadow-card: 0 3px 16px rgba(29,43,35,0.06); --shadow-sheet: 0 -10px 40px rgba(29,43,35,0.18);
+    --glow-opacity: 0.35; --accent-soft: #E1EADF; --danger: #B4544B;
+    --sheet-backdrop: rgba(29, 43, 35, 0.62);
+}
+[data-theme="dark"] {
+    --bg-outer: #0B100C; --bg-app: #111914; --bg-card: #1B261F; --bg-card-subtle: #253329;
+    --bg-input: #253329; --bg-glass: rgba(17,25,20,0.95); --bg-sheet: #1B261F;
+    --border-subtle: #303C32; --border-card: rgba(241,240,232,0.06);
+    --text-primary: #F1F0E8; --text-secondary: #A2AA9F; --text-muted: #6F7A71;
+    --shadow-card: 0 4px 20px rgba(0,0,0,0.28); --shadow-sheet: 0 -12px 44px rgba(0,0,0,0.6);
+    --glow-opacity: 0.3; --accent-soft: #263D2E; --danger: #D97A70;
+    --sheet-backdrop: rgba(0, 0, 0, 0.72);
+    --winter-snow: rgba(226,240,230,0.45);
+    --winter-frost: rgba(145,182,154,0.12);
+    --winter-glow: rgba(145,182,154,0.25);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+    margin: 0; padding: 0; font-family: var(--font-sans);
+    background-color: var(--bg-outer); color: var(--text-primary);
+    min-height: 100vh; overscroll-behavior: none;
+}
+.phone-shell {
+    width: 100%; max-width: 480px; min-height: 100vh; min-height: 100dvh; margin: 0 auto;
+    background-color: var(--bg-app); position: relative;
+    box-shadow: 0 0 60px rgba(0,0,0,0.16); display: flex; flex-direction: column;
+    isolation: isolate;
+}
+.sticky-topbar { position: sticky; top: 0; z-index: 30; }
+.glass-header-surface {
+    position: relative; background: var(--bg-glass);
+    border-bottom: 1px solid var(--border-subtle); overflow: hidden;
+}
+.glass-glow-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; opacity: var(--glow-opacity); }
+.glow-blob-violet { position: absolute; width: 150px; height: 75px; border-radius: 9999px; background: var(--accent-violet); filter: blur(26px); }
+.glow-blob-accent { position: absolute; width: 150px; height: 75px; border-radius: 9999px; background: var(--accent); filter: blur(26px); }
+.glow-blob-sky { position: absolute; width: 140px; height: 70px; border-radius: 9999px; background: var(--accent-sky); filter: blur(26px); }
+.bottom-nav-wrap {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 480px; z-index: 35;
+    transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+.bottom-nav-wrap.kb-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.glass-bottom-bar {
+    position: relative; background: var(--bg-glass);
+    border-top: 1px solid var(--border-subtle); overflow: hidden;
+    padding: 8px 6px calc(10px + env(safe-area-inset-bottom, 0px));
+}
+.sfera-wordmark { display: inline-flex; align-items: center; font-weight: 800; letter-spacing: -0.02em; line-height: 1; color: var(--text-primary); user-select: none; }
+.sfera-wordmark .e-bars { display: inline-flex; flex-direction: column; justify-content: space-between; width: 0.58em; height: 0.70em; margin: 0 0.03em; }
+.sfera-wordmark .e-bars span { display: block; width: 100%; height: 0.15em; border-radius: 1px; background: currentColor; }
+.sfera-wordmark.winter { text-shadow: 0 0 10px var(--winter-glow), 0 0 2px rgba(255,255,255,0.4); }
+.sfera-card { background-color: var(--bg-card); border: 1px solid var(--border-card); border-radius: 20px; box-shadow: var(--shadow-card); }
+.sfera-input {
+    width: 100%; background-color: var(--bg-input); border: 1px solid var(--border-subtle);
+    color: var(--text-primary); border-radius: 14px; padding: 11px 14px; font-size: 14px; outline: none;
+    transition: border-color 0.2s ease;
+}
+.sfera-input:focus { border-color: var(--accent); }
+.sfera-input::placeholder { color: var(--text-secondary); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.sheet-backdrop {
+    position: fixed; inset: 0; background: var(--sheet-backdrop);
+    z-index: 50; display: flex; align-items: flex-end; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    isolation: isolate;
+}
+.sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+.sheet-panel {
+    width: 100%; max-width: 480px; background-color: var(--bg-sheet);
+    border-top-left-radius: 28px; border-top-right-radius: 28px;
+    box-shadow: var(--shadow-sheet); border-top: 1px solid var(--border-subtle);
+    transform: translateY(100%); transition: transform 0.28s var(--ease-smooth);
+    max-height: 92dvh; overflow-y: auto;
+    position: relative; z-index: 1; isolation: isolate;
+}
+.sheet-backdrop.open .sheet-panel { transform: translateY(0); }
+.swatch-btn {
+    width: 30px; height: 30px; border-radius: 9999px; border: 2px solid transparent;
+    transition: transform 0.15s ease, border-color 0.15s ease; cursor: pointer;
+}
+.swatch-btn.active { border-color: var(--text-primary); transform: scale(1.12); }
+.tab-underline, .ptab-line { transition: opacity 0.2s ease; }
 
-        [data-theme="light"] {
-            --bg-outer: #E8E1D5;
-            --bg-app: #F5EFE6;
-            --bg-card: #FFFDF9;
-            --bg-card-subtle: #EDE6DA;
-            --bg-input: #EFE8DD;
-            --bg-glass: rgba(245, 239, 230, 0.82);
-            --bg-sheet: #FFFDF9;
-            --border-subtle: rgba(58, 46, 32, 0.11);
-            --border-card: rgba(58, 46, 32, 0.08);
-            --text-primary: #1F1B16;
-            --text-secondary: #685F54;
-            --text-muted: #9A9083;
-            --shadow-card: 0 3px 16px rgba(58, 46, 32, 0.06);
-            --shadow-sheet: 0 -10px 40px rgba(58, 46, 32, 0.14);
-            --glow-opacity: 0.45;
-        }
+/* winter */
+.snow-layer { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; display: none; }
+body.winter-on .snow-layer { display: block; }
+.snow-layer span {
+    position: absolute; top: -10px; border-radius: 9999px;
+    background: var(--winter-snow); opacity: 0.8; animation: snowFall linear infinite;
+}
+@keyframes snowFall {
+    0%   { transform: translateY(-10px) translateX(0) scale(1); opacity: 0.9; }
+    100% { transform: translateY(110vh) translateX(20px) scale(0.8); opacity: 0.2; }
+}
+.garland { position: relative; height: 10px; display: none; overflow: hidden; z-index: 11; }
+body.winter-on .garland { display: block; }
+.garland-row { display: flex; justify-content: space-between; align-items: center; height: 100%; padding: 0 8px; }
+.garland-row span {
+    width: 6px; height: 6px; border-radius: 9999px;
+    background: var(--accent-violet);
+    box-shadow: 0 0 8px var(--winter-glow);
+    animation: garlandBlink 2.4s ease-in-out infinite;
+}
+.garland-row span:nth-child(3n)   { background: var(--accent); animation-delay: 0.4s; }
+.garland-row span:nth-child(3n+1) { background: #E1EADF; animation-delay: 0.8s; }
+.garland-row span:nth-child(3n+2) { background: #47765A; animation-delay: 1.2s; }
+@keyframes garlandBlink {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50%      { opacity: 1;    transform: scale(1.25); }
+}
+.snow-btn { opacity: 0.7; }
+body.winter-on .snow-btn { opacity: 1; color: var(--accent); }
 
-        [data-theme="dark"] {
-            --bg-outer: #070B12;
-            --bg-app: #0D1520;
-            --bg-card: #15202E;
-            --bg-card-subtle: #1B2838;
-            --bg-input: #1A2636;
-            --bg-glass: rgba(13, 21, 32, 0.76);
-            --bg-sheet: #172231;
-            --border-subtle: rgba(255, 255, 255, 0.07);
-            --border-card: rgba(255, 255, 255, 0.06);
-            --text-primary: #F1F5F9;
-            --text-secondary: #8B9BB4;
-            --text-muted: #5C6F8A;
-            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.25);
-            --shadow-sheet: 0 -12px 44px rgba(0, 0, 0, 0.55);
-            --glow-opacity: 0.4;
-        }
-
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-        html, body {
-            margin: 0;
-            padding: 0;
-            font-family: var(--font-sans);
-            background-color: var(--bg-outer);
-            color: var(--text-primary);
-            min-height: 100vh;
-            transition: background-color 0.3s var(--ease-smooth), color 0.3s var(--ease-smooth);
-        }
-
-        .phone-shell {
-            width: 100%;
-            max-width: 480px;
-            min-height: 100vh;
-            margin: 0 auto;
-            background-color: var(--bg-app);
-            position: relative;
-            box-shadow: 0 0 60px rgba(0, 0, 0, 0.16);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .sticky-topbar { position: sticky; top: 0; z-index: 30; }
-
-        .glass-header-surface {
-            position: relative;
-            background: var(--bg-glass);
-            backdrop-filter: blur(22px) saturate(165%);
-            -webkit-backdrop-filter: blur(22px) saturate(165%);
-            border-bottom: 1px solid var(--border-subtle);
-            overflow: hidden;
-        }
-
-        .glass-glow-layer {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            overflow: hidden;
-            z-index: 0;
-            opacity: var(--glow-opacity);
-        }
-
-        .glow-blob-violet { position: absolute; width: 150px; height: 75px; border-radius: 9999px; background: #8B7FF5; filter: blur(26px); }
-        .glow-blob-accent { position: absolute; width: 150px; height: 75px; border-radius: 9999px; background: var(--accent); filter: blur(26px); }
-        .glow-blob-sky { position: absolute; width: 140px; height: 70px; border-radius: 9999px; background: #38BDF8; filter: blur(26px); }
-
-        .bottom-nav-wrap {
-            position: fixed;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            max-width: 480px;
-            z-index: 35;
-        }
-
-        .glass-bottom-bar {
-            position: relative;
-            background: var(--bg-glass);
-            backdrop-filter: blur(24px) saturate(175%);
-            -webkit-backdrop-filter: blur(24px) saturate(175%);
-            border-top: 1px solid var(--border-subtle);
-            overflow: hidden;
-            padding: 8px 6px calc(10px + env(safe-area-inset-bottom, 0px));
-        }
-
-        .sfera-app-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 11px;
-            overflow: hidden;
-            flex-shrink: 0;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
-        }
-
-        .sfera-app-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-        .sfera-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-card);
-            border-radius: 20px;
-            box-shadow: var(--shadow-card);
-        }
-
-        .sfera-input {
-            width: 100%;
-            background-color: var(--bg-input);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-primary);
-            border-radius: 14px;
-            padding: 11px 14px;
-            font-size: 14px;
-            outline: none;
-            transition: border-color 0.2s ease;
-        }
-
-        .sfera-input:focus { border-color: var(--accent); }
-        .sfera-input::placeholder { color: var(--text-secondary); }
-
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-        .sheet-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(9, 14, 24, 0.52);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            z-index: 50;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s var(--ease-smooth);
-        }
-
-        .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
-
-        .sheet-panel {
-            width: 100%;
-            max-width: 480px;
-            background-color: var(--bg-sheet);
-            border-top-left-radius: 28px;
-            border-top-right-radius: 28px;
-            box-shadow: var(--shadow-sheet);
-            border-top: 1px solid var(--border-subtle);
-            transform: translateY(100%);
-            transition: transform 0.32s var(--ease-smooth);
-            max-height: 92vh;
-            overflow-y: auto;
-        }
-
-        .sheet-backdrop.open .sheet-panel { transform: translateY(0); }
-
-        .swatch-btn {
-            width: 30px;
-            height: 30px;
-            border-radius: 9999px;
-            border: 2px solid transparent;
-            transition: transform 0.15s ease, border-color 0.15s ease;
-            cursor: pointer;
-        }
-
-        .swatch-btn.active { border-color: var(--text-primary); transform: scale(1.12); }
-    </style>
+@media (max-width: 480px) {
+    .glass-header-surface, .glass-bottom-bar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .sheet-backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+#chatRoomContainer {
+    height: calc(100dvh - 175px - var(--kb, 0px));
+    min-height: 320px;
+    transition: height 0.15s ease;
+}
+</style>
 </head>
 <body>
 
 <div class="phone-shell">
+    <div class="snow-layer" id="snowLayer"></div>
 
-    <!-- ВХОД / РЕГИСТРАЦИЯ С КОДОМ ПОЧТЫ -->
+    <!-- AUTH -->
     <section id="authView" class="min-h-screen flex flex-col justify-between p-5 relative overflow-hidden">
         <div class="pointer-events-none absolute -top-16 -left-16 w-64 h-64 rounded-full blur-3xl opacity-30" style="background: var(--accent);"></div>
         <div class="pointer-events-none absolute -bottom-20 -right-16 w-72 h-72 rounded-full blur-3xl opacity-30" style="background: var(--accent-violet);"></div>
 
         <div class="flex items-center justify-between relative z-10">
-            <div class="flex items-center gap-2.5">
-                <div class="sfera-app-icon"><img src="./logo.svg" alt="SFERA"></div>
-                <span class="font-extrabold text-lg tracking-tight">SFERA</span>
-            </div>
-            <button onclick="toggleTheme()" class="w-9 h-9 rounded-full flex items-center justify-center" style="background: var(--bg-card); border: 1px solid var(--border-subtle);" title="Сменить тему">
+            <div class="flex items-center gap-2.5"><span id="authWordmark"></span></div>
+            <button onclick="__toggleThemeQuick()" class="w-9 h-9 rounded-full flex items-center justify-center" style="background: var(--bg-card); border: 1px solid var(--border-subtle);" title="Сменить тему">
                 <span class="theme-icon-slot"></span>
             </button>
         </div>
 
         <div class="sfera-card p-6 my-auto relative z-10">
-            <img src="./logo.svg" alt="SFERA" class="w-16 h-16 mx-auto mb-3 rounded-2xl object-cover shadow-lg">
+            <div class="flex justify-center mb-3"><span id="authCardWordmark"></span></div>
             <h1 class="text-xl font-extrabold text-center tracking-tight">Добро пожаловать в SFERA</h1>
             <p class="text-xs text-center mt-1 mb-5" style="color: var(--text-secondary);">Одна сфера. Миллион историй.</p>
 
             <div class="p-1 rounded-2xl grid grid-cols-2 gap-1 mb-4" style="background: var(--bg-card-subtle);">
-                <button id="btnTabLogin" onclick="setAuthTab('login')" class="py-2 rounded-xl text-xs font-bold transition">Вход</button>
-                <button id="btnTabReg" onclick="setAuthTab('register')" class="py-2 rounded-xl text-xs font-bold transition">Регистрация</button>
+                <button id="btnTabLogin" onclick="__setAuthTab('login')" class="py-2 rounded-xl text-xs font-bold transition">Вход</button>
+                <button id="btnTabReg" onclick="__setAuthTab('register')" class="py-2 rounded-xl text-xs font-bold transition">Регистрация</button>
             </div>
 
             <div id="formLogin" class="space-y-3">
                 <div>
-                    <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Почта или @username</label>
-                    <input id="loginUser" type="text" class="sfera-input" placeholder="username или email@example.com">
+                    <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">@username</label>
+                    <input id="loginUser" type="text" class="sfera-input" placeholder="username или email@example.com" autocomplete="username">
                 </div>
                 <div>
                     <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Пароль</label>
-                    <input id="loginPass" type="password" class="sfera-input" placeholder="Введите пароль" onkeydown="if(event.key==='Enter') submitLogin()">
+                    <input id="loginPass" type="password" class="sfera-input" placeholder="Введите пароль" autocomplete="current-password" onkeydown="if(event.key==='Enter') __login()">
                 </div>
-                <div id="loginErr" class="text-xs text-rose-500 font-medium min-h-[16px]"></div>
-                <button id="btnSubmitLogin" onclick="submitLogin()" class="w-full py-3 rounded-full text-sm font-bold text-white transition active:scale-[0.99]" style="background: var(--accent);">
+                <div id="loginErr" class="text-xs font-medium min-h-[16px]" style="color: var(--danger);"></div>
+                <button id="btnSubmitLogin" type="button" onclick="__login()" class="w-full py-3 rounded-full text-sm font-bold text-white transition active:scale-[0.99]" style="background: var(--accent);">
                     Войти в SFERA
                 </button>
+                <div class="text-[11px] text-center" style="color: var(--text-muted);">Нет аккаунта? Вкладка «Регистрация»</div>
             </div>
 
             <div id="formReg" class="hidden space-y-3">
                 <div>
                     <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Уникальный @username</label>
-                    <input id="regUser" type="text" class="sfera-input" placeholder="username" oninput="checkUsernameAvailability()">
+                    <input id="regUser" type="text" class="sfera-input" placeholder="username" oninput="__checkUsername()">
                     <div id="regUserStatus" class="text-[11px] font-medium mt-1 min-h-[16px]"></div>
                 </div>
                 <div>
@@ -263,9 +211,7 @@
                     <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Email</label>
                     <div class="flex gap-2">
                         <input id="regEmail" type="email" class="sfera-input" placeholder="name@example.com">
-                        <button id="btnSendCode" type="button" onclick="requestEmailCode()" class="px-3.5 rounded-2xl text-xs font-bold text-white shrink-0" style="background: var(--accent-violet);">
-                            Код
-                        </button>
+                        <button id="btnSendCode" type="button" onclick="__sendCode()" class="px-3.5 rounded-2xl text-xs font-bold text-white shrink-0" style="background: var(--accent-violet);">Код</button>
                     </div>
                     <div id="regCodeInfo" class="text-[11px] font-medium mt-1 min-h-[16px]" style="color: var(--accent);"></div>
                 </div>
@@ -275,23 +221,20 @@
                 </div>
                 <div>
                     <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Пароль</label>
-                    <input id="regPass" type="password" class="sfera-input" placeholder="Минимум 6 символов" onkeydown="if(event.key==='Enter') submitRegister()">
+                    <input id="regPass" type="password" class="sfera-input" placeholder="Минимум 6 символов" onkeydown="if(event.key==='Enter') __register()">
                 </div>
-                <div id="regErr" class="text-xs text-rose-500 font-medium min-h-[16px]"></div>
-                <button id="btnSubmitReg" onclick="submitRegister()" class="w-full py-3 rounded-full text-sm font-bold text-white transition active:scale-[0.99]" style="background: var(--accent);">
+                <div id="regErr" class="text-xs font-medium min-h-[16px]" style="color: var(--danger);"></div>
+                <button id="btnSubmitReg" type="button" onclick="__register()" class="w-full py-3 rounded-full text-sm font-bold text-white transition active:scale-[0.99]" style="background: var(--accent);">
                     Подтвердить и создать аккаунт
                 </button>
             </div>
         </div>
 
-        <div class="text-center text-[11px]" style="color: var(--text-muted);">
-            SFERA • Aimatov Silver Group
-        </div>
+        <div class="text-center text-[11px]" style="color: var(--text-muted);">SFERA 2.0 • Aimatov Silver Group</div>
     </section>
 
-    <!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
+    <!-- APP -->
     <div id="mainAppView" class="hidden flex-1 flex flex-col">
-
         <header class="sticky-topbar">
             <div class="glass-header-surface">
                 <div class="glass-glow-layer">
@@ -299,108 +242,96 @@
                     <div class="glow-blob-accent" style="top: -12px; right: 16%;"></div>
                     <div class="glow-blob-sky" style="bottom: -24px; left: 10%;"></div>
                 </div>
-
                 <div class="relative z-10 px-4 py-2.5 flex items-center justify-between">
-                    <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('home')">
-                        <div class="sfera-app-icon"><img src="./logo.svg" alt="SFERA"></div>
-                        <span class="font-extrabold text-[18px] tracking-tight">SFERA</span>
+                    <div class="flex items-center gap-2.5 cursor-pointer" onclick="__switchTab('home')">
+                        <span id="headerWordmark"></span>
                     </div>
-
                     <div class="flex items-center gap-1.5">
-                        <button onclick="switchTab('explore', true)" class="w-9 h-9 rounded-full flex items-center justify-center transition hover:bg-black/5 dark:hover:bg-white/5" title="Поиск">
+                        <button onclick="__switchTab('explore', true)" class="w-9 h-9 rounded-full flex items-center justify-center transition hover:bg-black/5 dark:hover:bg-white/5" title="Поиск">
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg>
                         </button>
-
-                        <button onclick="toggleTheme()" class="w-9 h-9 rounded-full flex items-center justify-center transition hover:bg-black/5 dark:hover:bg-white/5" title="Переключить тему">
-                            <span class="theme-icon-slot"></span>
-                        </button>
-
-                        <button onclick="openNotifSheet()" class="relative w-9 h-9 rounded-full flex items-center justify-center transition hover:bg-black/5 dark:hover:bg-white/5" title="Уведомления">
+                        <button onclick="__openNotif()" class="relative w-9 h-9 rounded-full flex items-center justify-center transition hover:bg-black/5 dark:hover:bg-white/5" title="Уведомления">
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                            <span id="notifBadge" class="hidden absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full text-[10px] font-extrabold text-white flex items-center justify-center" style="background: #F43F5E;">0</span>
+                            <span id="notifBadge" class="hidden absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full text-[10px] font-extrabold text-white flex items-center justify-center" style="background: var(--danger);">0</span>
                         </button>
-
-                        <button onclick="switchTab('profile')" class="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center text-white shadow-sm transition active:scale-95" id="topProfileBtn" style="background: var(--accent-violet);" title="Профиль">
+                        <button onclick="__toggleWinter()" class="w-9 h-9 rounded-full flex items-center justify-center transition hover:bg-black/5 dark:hover:bg-white/5 snow-btn" title="Зимнее оформление">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/>
+                                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/>
+                                <circle cx="12" cy="12" r="2"/>
+                            </svg>
+                        </button>
+                        <button onclick="__openSettings()" class="w-9 h-9 rounded-full flex items-center justify-center transition hover:bg-black/5 dark:hover:bg-white/5" title="Настройки">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        </button>
+                        <button onclick="__switchTab('profile')" class="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center text-white shadow-sm transition active:scale-95" id="topProfileBtn" style="background: var(--accent-violet);" title="Профиль">
                             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                         </button>
                     </div>
                 </div>
-
+                <div class="garland" id="garlandBar"><div class="garland-row" id="garlandRow"></div></div>
                 <div id="homeFeedTabsBar" class="relative z-10 grid grid-cols-3 text-center pt-1">
-                    <button onclick="setFeedSubTab('for_you')" data-ftab="for_you" class="feed-subtab py-2.5 text-[13px] font-semibold relative transition">
+                    <button onclick="__setFeedSub('for_you')" data-ftab="for_you" class="feed-subtab py-2.5 text-[13px] font-semibold relative transition">
                         <span>Для вас</span>
-                        <span class="tab-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-[2.5px] rounded-full transition-opacity" style="background: var(--accent);"></span>
+                        <span class="tab-underline absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-[2.5px] rounded-full" style="background: var(--accent);"></span>
                     </button>
-                    <button onclick="setFeedSubTab('following')" data-ftab="following" class="feed-subtab py-2.5 text-[13px] font-semibold relative transition">
+                    <button onclick="__setFeedSub('following')" data-ftab="following" class="feed-subtab py-2.5 text-[13px] font-semibold relative transition">
                         <span>Подписки</span>
-                        <span class="tab-underline hidden absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-[2.5px] rounded-full transition-opacity" style="background: var(--accent);"></span>
+                        <span class="tab-underline hidden absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-[2.5px] rounded-full" style="background: var(--accent);"></span>
                     </button>
-                    <button onclick="setFeedSubTab('popular')" data-ftab="popular" class="feed-subtab py-2.5 text-[13px] font-semibold relative transition">
+                    <button onclick="__setFeedSub('popular')" data-ftab="popular" class="feed-subtab py-2.5 text-[13px] font-semibold relative transition">
                         <span>Популярное</span>
-                        <span class="tab-underline hidden absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-[2.5px] rounded-full transition-opacity" style="background: var(--accent);"></span>
+                        <span class="tab-underline hidden absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-[2.5px] rounded-full" style="background: var(--accent);"></span>
                     </button>
                 </div>
             </div>
         </header>
 
         <main class="flex-1 pb-24">
-
-            <!-- 1. ГЛАВНАЯ -->
             <section id="tab-home" class="page-tab">
                 <div class="px-4 py-3.5 border-b flex items-center gap-3.5 overflow-x-auto no-scrollbar" style="border-color: var(--border-subtle);" id="spheresStoryBar"></div>
-
                 <div class="px-4 py-3 border-b flex items-center gap-3" style="border-color: var(--border-subtle);">
                     <div id="composerMiniAvatar" class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center text-white shrink-0 font-bold text-sm" style="background: var(--accent);">S</div>
-                    <button onclick="openCreateSheet('post')" class="flex-1 text-left px-4 py-2.5 rounded-full text-[13px] transition" style="background: var(--bg-input); color: var(--text-secondary);">
+                    <button onclick="__openCreate()" class="flex-1 text-left px-4 py-2.5 rounded-full text-[13px] transition" style="background: var(--bg-input); color: var(--text-secondary);">
                         Что нового?
                     </button>
-                    <button onclick="openCreateSheet('media')" class="w-9 h-9 rounded-xl flex items-center justify-center transition" style="color: var(--text-secondary);" title="Фото или видео">
+                    <button onclick="__openCreate('media')" class="w-9 h-9 rounded-xl flex items-center justify-center transition" style="color: var(--text-secondary);" title="Фото">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                     </button>
                 </div>
-
                 <div id="feedCardsList" class="p-3.5 space-y-3.5"></div>
             </section>
 
-            <!-- 2. ОБЗОР И ПОИСК ВСЕХ ПОЛЬЗОВАТЕЛЕЙ -->
             <section id="tab-explore" class="page-tab hidden p-4 space-y-5">
                 <div class="flex gap-2">
                     <div class="relative flex-1">
                         <svg class="absolute left-3.5 top-1/2 -translate-y-1/2" style="color: var(--text-secondary);" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg>
-                        <input id="exploreSearchInput" type="text" class="sfera-input pl-10 rounded-2xl" placeholder="Поиск людей или постов..." oninput="onExploreSearchInput()">
+                        <input id="exploreSearchInput" type="text" class="sfera-input pl-10 rounded-2xl" placeholder="Поиск людей или постов..." oninput="__exploreInput()">
                     </div>
-                    <button onclick="onExploreSearchInput()" class="px-4 rounded-2xl text-xs font-bold text-white shrink-0" style="background: var(--accent);">
-                        Найти
-                    </button>
+                    <button onclick="__exploreSearch()" class="px-4 rounded-2xl text-xs font-bold text-white shrink-0" style="background: var(--accent);">Найти</button>
                 </div>
-
                 <div>
                     <h3 class="text-xs font-bold uppercase tracking-wider mb-2.5" style="color: var(--text-secondary);">Пользователи</h3>
                     <div id="foundUsersList" class="space-y-2"></div>
                 </div>
-
                 <div>
                     <h3 class="text-[15px] font-bold mb-2.5">Публикации пользователей</h3>
                     <div id="explorePostsList" class="space-y-3"></div>
                 </div>
             </section>
 
-            <!-- 3. ЧАТЫ И ГРУППЫ -->
             <section id="tab-chats" class="page-tab hidden p-4">
                 <div id="chatsListContainer">
                     <div class="flex items-center justify-between mb-3.5">
                         <h2 class="text-xl font-extrabold tracking-tight">Сообщения</h2>
-                        <button onclick="openCreateGroupSheet()" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-white" style="background: var(--accent);">
-                            Создать группу
-                        </button>
+                        <button onclick="__openCreateGroup()" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-white" style="background: var(--accent);">Создать группу</button>
                     </div>
                     <div id="chatThreadsList" class="space-y-2.5"></div>
                 </div>
-
-                <div id="chatRoomContainer" class="hidden sfera-card overflow-hidden flex flex-col" style="height: calc(100vh - 175px); min-height: 420px;">
+                <div id="chatRoomContainer" class="hidden sfera-card overflow-hidden flex flex-col">
                     <div class="p-3.5 border-b flex items-center justify-between gap-2" style="border-color: var(--border-subtle);">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <button onclick="closeChatRoom()" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background: var(--bg-card-subtle);">
+                            <button onclick="__closeChat()" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background: var(--bg-card-subtle);">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
                             </button>
                             <div id="chatRoomAvatar" class="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center font-bold text-xs text-white shrink-0" style="background: var(--accent);"></div>
@@ -410,76 +341,50 @@
                             </div>
                         </div>
                     </div>
-
                     <div id="chatRoomMessages" class="flex-1 p-3.5 space-y-2.5 overflow-y-auto no-scrollbar"></div>
-
                     <div class="p-3 border-t flex items-center gap-2" style="border-color: var(--border-subtle);">
-                        <input id="chatMsgInput" type="text" class="sfera-input py-2.5 text-xs sm:text-sm" placeholder="Написать сообщение..." onkeydown="if(event.key==='Enter') sendChatMessage()">
-                        <button id="btnSendChatMsg" onclick="sendChatMessage()" class="px-4 py-2.5 rounded-full text-xs font-bold text-white shrink-0" style="background: var(--accent);">
-                            Отправить
-                        </button>
+                        <input id="chatMsgInput" type="text" class="sfera-input py-2.5 text-xs sm:text-sm" placeholder="Написать сообщение..." onfocus="__onChatFocus()" onkeydown="if(event.key==='Enter') __sendChat()">
+                        <button id="btnSendChatMsg" onclick="__sendChat()" class="px-4 py-2.5 rounded-full text-xs font-bold text-white shrink-0" style="background: var(--accent);">Отправить</button>
                     </div>
                 </div>
             </section>
 
-            <!-- 4. ПРОФИЛЬ -->
             <section id="tab-profile" class="page-tab hidden p-4 space-y-4">
                 <div class="sfera-card overflow-hidden">
-                    <div id="profBanner" class="h-28 w-full relative bg-cover bg-center" style="background: linear-gradient(135deg, #10B981 0%, #38BDF8 55%, #8294FF 100%);"></div>
-
+                    <div id="profBanner" class="h-28 w-full relative bg-cover bg-center" style="background: linear-gradient(135deg, #47765A 0%, #91B69A 55%, #E1EADF 100%);"></div>
                     <div class="p-5 -mt-10 relative">
                         <div class="flex items-end justify-between gap-3 mb-3">
                             <div id="profAvatar" class="w-16 h-16 rounded-[22px] overflow-hidden flex items-center justify-center text-2xl font-extrabold text-white shrink-0 shadow-md border-4" style="background: var(--accent-violet); border-color: var(--bg-card);">S</div>
-                            <button onclick="openEditProfileSheet()" class="px-3.5 py-2 rounded-2xl text-xs font-semibold border shrink-0 transition" style="background: var(--bg-card-subtle); border-color: var(--border-subtle);">
-                                Настроить профиль
-                            </button>
+                            <button onclick="__openEditProfile()" class="px-3.5 py-2 rounded-2xl text-xs font-semibold border shrink-0 transition" style="background: var(--bg-card-subtle); border-color: var(--border-subtle);">Настроить профиль</button>
                         </div>
-
                         <h2 id="profDisplayName" class="text-lg font-extrabold leading-tight">Пользователь</h2>
                         <div id="profUsernameRow" class="text-xs font-semibold mt-0.5" style="color: var(--text-secondary);">@username</div>
-
-                        <p id="profBioText" class="text-[13px] leading-relaxed my-3.5" style="color: var(--text-primary);">
-                            Описание профиля пока не заполнено.
-                        </p>
-
+                        <div id="profBirthRow" class="text-[11px] mt-0.5 hidden" style="color: var(--text-muted);"></div>
+                        <p id="profBioText" class="text-[13px] leading-relaxed my-3.5" style="color: var(--text-primary);">Описание профиля пока не заполнено.</p>
                         <div class="grid grid-cols-3 text-center pt-3 border-t" style="border-color: var(--border-subtle);">
-                            <div>
-                                <div id="profPostsCount" class="text-base font-extrabold">0</div>
-                                <div class="text-[11px]" style="color: var(--text-secondary);">Публикации</div>
-                            </div>
-                            <div>
-                                <div id="profFollowersCount" class="text-base font-extrabold">0</div>
-                                <div class="text-[11px]" style="color: var(--text-secondary);">Подписчики</div>
-                            </div>
-                            <div>
-                                <div id="profFollowingCount" class="text-base font-extrabold">0</div>
-                                <div class="text-[11px]" style="color: var(--text-secondary);">Подписки</div>
-                            </div>
+                            <div><div id="profPostsCount" class="text-base font-extrabold">0</div><div class="text-[11px]" style="color: var(--text-secondary);">Публикации</div></div>
+                            <div><div id="profFollowersCount" class="text-base font-extrabold">0</div><div class="text-[11px]" style="color: var(--text-secondary);">Подписчики</div></div>
+                            <div><div id="profFollowingCount" class="text-base font-extrabold">0</div><div class="text-[11px]" style="color: var(--text-secondary);">Подписки</div></div>
                         </div>
-
                         <div class="mt-4 pt-3 border-t flex justify-end" style="border-color: var(--border-subtle);">
-                            <button onclick="logoutAccount()" class="text-xs font-semibold text-rose-500">Выйти из аккаунта</button>
+                            <button onclick="__logout()" class="text-xs font-semibold" style="color: var(--danger);">Выйти из аккаунта</button>
                         </div>
                     </div>
                 </div>
-
                 <div class="grid grid-cols-2 text-center border-b" style="border-color: var(--border-subtle);">
-                    <button onclick="setProfileSubTab('posts')" data-ptab="posts" class="prof-subtab py-2.5 text-xs font-bold relative">
+                    <button onclick="__setProfileSub('posts')" data-ptab="posts" class="prof-subtab py-2.5 text-xs font-bold relative">
                         <span>Публикации</span>
                         <span class="ptab-line absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-[2.5px] rounded-full" style="background: var(--accent);"></span>
                     </button>
-                    <button onclick="setProfileSubTab('saved')" data-ptab="saved" class="prof-subtab py-2.5 text-xs font-bold relative">
+                    <button onclick="__setProfileSub('saved')" data-ptab="saved" class="prof-subtab py-2.5 text-xs font-bold relative">
                         <span>Сохранённое</span>
                         <span class="ptab-line hidden absolute bottom-0 left-1/2 -translate-x-1/2 w-14 h-[2.5px] rounded-full" style="background: var(--accent);"></span>
                     </button>
                 </div>
-
                 <div id="profileSubContent" class="space-y-3"></div>
             </section>
-
         </main>
 
-        <!-- НИЖНЯЯ ПАНЕЛЬ НАВИГАЦИИ -->
         <nav class="bottom-nav-wrap">
             <div class="glass-bottom-bar">
                 <div class="glass-glow-layer">
@@ -487,31 +392,26 @@
                     <div class="glow-blob-sky" style="bottom: -14px; left: 36%;"></div>
                     <div class="glow-blob-accent" style="bottom: -18px; right: 4%;"></div>
                 </div>
-
                 <div class="relative z-10 grid grid-cols-5 items-center text-center">
-                    <button onclick="switchTab('home')" data-nav="home" class="bottom-nav-btn flex flex-col items-center gap-1 py-1 transition">
+                    <button onclick="__switchTab('home')" data-nav="home" class="bottom-nav-btn flex flex-col items-center gap-1 py-1 transition">
                         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                         <span class="text-[10px] font-semibold">Главная</span>
                     </button>
-
-                    <button onclick="switchTab('explore')" data-nav="explore" class="bottom-nav-btn flex flex-col items-center gap-1 py-1 transition">
+                    <button onclick="__switchTab('explore')" data-nav="explore" class="bottom-nav-btn flex flex-col items-center gap-1 py-1 transition">
                         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
                         <span class="text-[10px] font-semibold">Обзор</span>
                     </button>
-
-                    <button onclick="openCreateSheet('post')" class="flex flex-col items-center gap-1 py-0.5">
-                        <div class="w-11 h-11 rounded-full flex items-center justify-center border-2 transition active:scale-95" style="border-color: var(--accent); background: rgba(16, 185, 129, 0.14); color: var(--accent);">
+                    <button onclick="__openCreate()" class="flex flex-col items-center gap-1 py-1">
+                        <div class="w-11 h-11 rounded-full flex items-center justify-center border-2 transition active:scale-95" style="border-color: var(--accent); background: var(--accent-soft); color: var(--accent);">
                             <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                         </div>
                         <span class="text-[10px] font-semibold" style="color: var(--text-secondary);">Создать</span>
                     </button>
-
-                    <button onclick="switchTab('chats')" data-nav="chats" class="bottom-nav-btn flex flex-col items-center gap-1 py-1 transition">
+                    <button onclick="__switchTab('chats')" data-nav="chats" class="bottom-nav-btn flex flex-col items-center gap-1 py-1 transition">
                         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                         <span class="text-[10px] font-semibold">Чаты</span>
                     </button>
-
-                    <button onclick="switchTab('profile')" data-nav="profile" class="bottom-nav-btn flex flex-col items-center gap-1 py-1 transition">
+                    <button onclick="__switchTab('profile')" data-nav="profile" class="bottom-nav-btn flex flex-col items-center gap-1 py-1 transition">
                         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                         <span class="text-[10px] font-semibold">Профиль</span>
                     </button>
@@ -519,60 +419,39 @@
             </div>
         </nav>
     </div>
-
 </div>
 
-<!-- ШТОРКА 1: НОВАЯ ПУБЛИКАЦИЯ -->
-<div id="createSheet" class="sheet-backdrop" onclick="if(event.target===this) closeSheet('createSheet')">
+<!-- SHEETS -->
+<div id="createSheet" class="sheet-backdrop" onclick="if(event.target===this) __closeSheet('createSheet')">
     <div class="sheet-panel p-5 pb-7">
         <div class="flex items-start justify-between mb-1">
-            <div>
-                <h3 class="text-lg font-extrabold">Новая публикация</h3>
-                <p class="text-xs mt-0.5" style="color: var(--text-secondary);">Текст, фото или видео</p>
-            </div>
-            <button onclick="closeSheet('createSheet')" class="w-9 h-9 rounded-full flex items-center justify-center" style="background: var(--bg-card-subtle); color: var(--text-secondary);">
+            <div><h3 class="text-lg font-extrabold">Новая публикация</h3><p class="text-xs mt-0.5" style="color: var(--text-secondary);">Текст и фото</p></div>
+            <button onclick="__closeSheet('createSheet')" class="w-9 h-9 rounded-full flex items-center justify-center" style="background: var(--bg-card-subtle); color: var(--text-secondary);">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
         </div>
-
         <textarea id="createTextarea" rows="4" class="sfera-input mt-3.5 mb-3 resize-none" placeholder="О чём хотите рассказать?"></textarea>
-
         <div id="mediaPreviewWrap" class="hidden mb-3 relative rounded-2xl overflow-hidden border" style="border-color: var(--border-subtle);">
             <div id="mediaPreviewContent"></div>
-            <button type="button" onclick="clearSelectedMedia()" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center">
+            <button type="button" onclick="__clearMedia()" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
         </div>
-
-        <input id="mediaFileInput" type="file" accept="image/*,video/*" class="hidden" onchange="handleMediaFileSelect(this)">
-
-        <div class="grid grid-cols-3 gap-2 mb-4">
-            <button type="button" onclick="selectCreateMode('post')" data-cmode="post" class="create-mode-pill px-3 py-2.5 rounded-2xl text-xs font-semibold flex items-center justify-center gap-1.5 border transition">
-                <span>Пост</span>
-            </button>
-
-            <button type="button" onclick="document.getElementById('mediaFileInput').click()" class="px-3 py-2.5 rounded-2xl text-xs font-semibold flex items-center justify-center gap-1.5 border transition" style="background: var(--bg-card-subtle); border-color: transparent;">
-                <span>Фото/Видео</span>
-            </button>
-
-            <button type="button" onclick="selectCreateMode('sphere')" data-cmode="sphere" class="create-mode-pill px-3 py-2.5 rounded-2xl text-xs font-semibold flex items-center justify-center gap-1.5 border transition">
-                <span>Сфера 24ч</span>
-            </button>
+        <input id="mediaFileInput" type="file" accept="image/*" class="hidden" onchange="__handleMedia(this)">
+        <div class="grid grid-cols-2 gap-2 mb-4">
+            <button type="button" onclick="__selectMode('post')" data-cmode="post" class="create-mode-pill px-3 py-2.5 rounded-2xl text-xs font-semibold flex items-center justify-center gap-1.5 border transition"><span>Пост</span></button>
+            <button type="button" onclick="document.getElementById('mediaFileInput').click()" class="px-3 py-2.5 rounded-2xl text-xs font-semibold flex items-center justify-center gap-1.5 border transition" style="background: var(--bg-card-subtle); border-color: transparent;"><span>Фото</span></button>
         </div>
-
         <div class="pt-3 border-t flex items-center justify-end" style="border-color: var(--border-subtle);">
-            <button id="btnPublishSubmit" onclick="submitNewPost()" class="px-6 py-2.5 rounded-full text-xs font-bold text-white shadow-sm transition active:scale-95" style="background: var(--accent);">
-                Опубликовать
-            </button>
+            <button id="btnPublishSubmit" type="button" onclick="__submitPost()" class="px-6 py-2.5 rounded-full text-xs font-bold text-white shadow-sm transition active:scale-95" style="background: var(--accent);">Опубликовать</button>
         </div>
     </div>
 </div>
 
-<!-- ШТОРКА 2: ПУБЛИЧНАЯ СТРАНИЦА АККАУНТА -->
-<div id="userProfileSheet" class="sheet-backdrop" onclick="if(event.target===this) closeSheet('userProfileSheet')">
+<div id="userProfileSheet" class="sheet-backdrop" onclick="if(event.target===this) __closeSheet('userProfileSheet')">
     <div class="sheet-panel pb-7 overflow-hidden">
-        <div id="pubUserBanner" class="h-28 w-full relative bg-cover bg-center" style="background: linear-gradient(135deg, #10B981 0%, #38BDF8 55%, #8294FF 100%);">
-            <button onclick="closeSheet('userProfileSheet')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/35 text-white flex items-center justify-center backdrop-blur-md">
+        <div id="pubUserBanner" class="h-28 w-full relative bg-cover bg-center" style="background: linear-gradient(135deg, #47765A 0%, #91B69A 55%, #E1EADF 100%);">
+            <button onclick="__closeSheet('userProfileSheet')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/35 text-white flex items-center justify-center backdrop-blur-md">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
         </div>
@@ -581,183 +460,166 @@
             <h3 id="pubUserName" class="text-lg font-extrabold leading-tight">Пользователь</h3>
             <div id="pubUserHandle" class="text-xs font-semibold mt-0.5" style="color: var(--text-secondary);">@username</div>
             <p id="pubUserBio" class="text-xs leading-relaxed my-3" style="color: var(--text-primary);"></p>
-
             <div class="grid grid-cols-3 text-center py-2.5 mb-3.5 rounded-2xl" style="background: var(--bg-card-subtle);">
-                <div>
-                    <div id="pubUserPostsCount" class="text-sm font-extrabold">0</div>
-                    <div class="text-[10px]" style="color: var(--text-secondary);">Публикации</div>
-                </div>
-                <div>
-                    <div id="pubUserFollowersCount" class="text-sm font-extrabold">0</div>
-                    <div class="text-[10px]" style="color: var(--text-secondary);">Подписчики</div>
-                </div>
-                <div>
-                    <div id="pubUserFollowingCount" class="text-sm font-extrabold">0</div>
-                    <div class="text-[10px]" style="color: var(--text-secondary);">Подписки</div>
-                </div>
+                <div><div id="pubUserPostsCount" class="text-sm font-extrabold">0</div><div class="text-[10px]" style="color: var(--text-secondary);">Публикации</div></div>
+                <div><div id="pubUserFollowersCount" class="text-sm font-extrabold">0</div><div class="text-[10px]" style="color: var(--text-secondary);">Подписчики</div></div>
+                <div><div id="pubUserFollowingCount" class="text-sm font-extrabold">0</div><div class="text-[10px]" style="color: var(--text-secondary);">Подписки</div></div>
             </div>
-
-            <div id="pubUserActions" class="grid grid-cols-2 gap-2.5 mb-4">
-                <button id="btnFollowUser" onclick="toggleFollowPublicUser()" class="py-2.5 rounded-full text-xs font-bold text-white transition" style="background: var(--accent);">
-                    Подписаться
-                </button>
-                <button id="btnStartChatUser" onclick="startChatWithPublicUser()" class="py-2.5 rounded-full text-xs font-bold border transition" style="background: var(--bg-card-subtle); border-color: var(--border-subtle);">
-                    Начать чат
-                </button>
+            <div class="grid grid-cols-2 gap-2.5 mb-4">
+                <button id="btnFollowUser" type="button" onclick="__toggleFollow()" class="py-2.5 rounded-full text-xs font-bold text-white transition" style="background: var(--accent);">Подписаться</button>
+                <button id="btnStartChatUser" type="button" onclick="__startChat()" class="py-2.5 rounded-full text-xs font-bold border transition" style="background: var(--bg-card-subtle); border-color: var(--border-subtle);">Начать чат</button>
             </div>
-
             <h4 class="text-xs font-bold uppercase tracking-wider mb-2.5" style="color: var(--text-secondary);">Публикации</h4>
             <div id="pubUserPostsList" class="space-y-2.5"></div>
         </div>
     </div>
 </div>
 
-<!-- ШТОРКА 3: КОММЕНТАРИИ С КАРТИНКАМИ И ВИДЕО -->
-<div id="commentsSheet" class="sheet-backdrop" onclick="if(event.target===this) closeSheet('commentsSheet')">
+<div id="commentsSheet" class="sheet-backdrop" onclick="if(event.target===this) __closeSheet('commentsSheet')">
     <div class="sheet-panel p-5 pb-7">
         <div class="flex items-center justify-between mb-3.5">
             <h3 class="text-base font-extrabold">Комментарии</h3>
-            <button onclick="closeSheet('commentsSheet')" class="w-8 h-8 rounded-full flex items-center justify-center" style="background: var(--bg-card-subtle); color: var(--text-secondary);">
+            <button onclick="__closeSheet('commentsSheet')" class="w-8 h-8 rounded-full flex items-center justify-center" style="background: var(--bg-card-subtle); color: var(--text-secondary);">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
         </div>
-
         <div id="commentsSheetList" class="space-y-2.5 max-h-[44vh] overflow-y-auto no-scrollbar mb-3"></div>
-
         <div id="commentMediaPreviewWrap" class="hidden mb-2.5 relative rounded-2xl overflow-hidden border" style="border-color: var(--border-subtle);">
             <div id="commentMediaPreviewContent"></div>
-            <button type="button" onclick="clearCommentMedia()" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/65 text-white flex items-center justify-center">
+            <button type="button" onclick="__clearCommentMedia()" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/65 text-white flex items-center justify-center">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
         </div>
-
-        <input id="commentMediaInput" type="file" accept="image/*,video/*" class="hidden" onchange="handleCommentMediaSelect(this)">
-
+        <input id="commentMediaInput" type="file" accept="image/*" class="hidden" onchange="__handleCommentMedia(this)">
         <div class="flex items-center gap-2 pt-2 border-t" style="border-color: var(--border-subtle);">
-            <button type="button" onclick="document.getElementById('commentMediaInput').click()" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background: var(--bg-card-subtle); color: var(--text-secondary);" title="Прикрепить фото или видео">
+            <button type="button" onclick="document.getElementById('commentMediaInput').click()" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0" style="background: var(--bg-card-subtle); color: var(--text-secondary);" title="Прикрепить фото">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
             </button>
-            <input id="newCommentInput" type="text" class="sfera-input rounded-full py-2.5 text-xs" placeholder="Написать комментарий..." onkeydown="if(event.key==='Enter') postNewComment()">
-            <button id="btnSendComment" onclick="postNewComment()" class="px-4 py-2.5 rounded-full text-xs font-bold text-white shrink-0" style="background: var(--accent);">
-                Отправить
-            </button>
+            <input id="newCommentInput" type="text" class="sfera-input rounded-full py-2.5 text-xs" placeholder="Написать комментарий..." onkeydown="if(event.key==='Enter') __postComment()">
+            <button id="btnSendComment" type="button" onclick="__postComment()" class="px-4 py-2.5 rounded-full text-xs font-bold text-white shrink-0" style="background: var(--accent);">Отправить</button>
         </div>
     </div>
 </div>
 
-<!-- ШТОРКА 4: НАСТРОЙКА ПРОФИЛЯ (АВАТАР, ШАПКА, АКЦЕНТНЫЙ ЦВЕТ, ПУШИ, СМЕНА ПАРОЛЯ) -->
-<div id="editProfileSheet" class="sheet-backdrop" onclick="if(event.target===this) closeSheet('editProfileSheet')">
+<div id="editProfileSheet" class="sheet-backdrop" onclick="if(event.target===this) __closeSheet('editProfileSheet')">
     <div class="sheet-panel p-5 pb-7">
         <div class="flex items-center justify-between mb-3.5">
-            <h3 class="text-base font-extrabold">Настройка аккаунта</h3>
-            <button onclick="closeSheet('editProfileSheet')" class="w-8 h-8 rounded-full flex items-center justify-center" style="background: var(--bg-card-subtle); color: var(--text-secondary);">
+            <h3 class="text-base font-extrabold">Профиль</h3>
+            <button onclick="__closeSheet('editProfileSheet')" class="w-8 h-8 rounded-full flex items-center justify-center" style="background: var(--bg-card-subtle); color: var(--text-secondary);">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
         </div>
-
         <div class="space-y-4">
-            <div>
-                <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Имя</label>
-                <input id="editNameInput" type="text" class="sfera-input" maxlength="50">
+            <div class="grid grid-cols-2 gap-2.5">
+                <div><label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Имя</label><input id="editFirstNameInput" type="text" class="sfera-input" maxlength="30" placeholder="Имя"></div>
+                <div><label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Фамилия</label><input id="editLastNameInput" type="text" class="sfera-input" maxlength="30" placeholder="Фамилия"></div>
             </div>
-            <div>
-                <label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">О себе</label>
-                <textarea id="editBioInput" rows="2" class="sfera-input resize-none" maxlength="200" placeholder="Коротко о себе..."></textarea>
-            </div>
-
-            <div>
-                <label class="block text-xs font-medium mb-2" style="color: var(--text-secondary);">Акцентный цвет приложения</label>
-                <div id="accentColorSwatches" class="flex items-center gap-2.5 flex-wrap"></div>
-            </div>
-
+            <div><label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">Дата рождения</label><input id="editBirthDateInput" type="date" class="sfera-input"></div>
+            <div><label class="block text-xs font-medium mb-1" style="color: var(--text-secondary);">О себе</label><textarea id="editBioInput" rows="3" class="sfera-input resize-none" maxlength="200" placeholder="Коротко о себе..."></textarea></div>
             <div>
                 <div class="flex items-center justify-between mb-2">
                     <label class="text-xs font-medium" style="color: var(--text-secondary);">Аватар профиля</label>
                     <div class="flex items-center gap-2">
-                        <button type="button" onclick="document.getElementById('avatarFileInput').click()" class="px-3 py-1 rounded-full text-[11px] font-bold text-white" style="background: var(--accent);">
-                            Загрузить фото
-                        </button>
-                        <button id="btnClearAvatarImg" type="button" onclick="clearAvatarImage()" class="hidden px-2.5 py-1 rounded-full text-[11px] font-semibold text-rose-500" style="background: var(--bg-card-subtle);">
-                            Убрать фото
-                        </button>
+                        <button type="button" onclick="document.getElementById('avatarFileInput').click()" class="px-3 py-1 rounded-full text-[11px] font-bold text-white" style="background: var(--accent);">Загрузить фото</button>
+                        <button id="btnClearAvatarImg" type="button" onclick="__clearAvatar()" class="hidden px-2.5 py-1 rounded-full text-[11px] font-semibold" style="background: var(--bg-card-subtle); color: var(--danger);">Убрать фото</button>
                     </div>
                 </div>
-                <input id="avatarFileInput" type="file" accept="image/*" class="hidden" onchange="handleAvatarFileSelect(this)">
+                <input id="avatarFileInput" type="file" accept="image/*" class="hidden" onchange="__handleAvatar(this)">
                 <div id="avatarImgPreviewBox" class="hidden mb-2 flex items-center gap-3 p-2 rounded-2xl" style="background: var(--bg-card-subtle);">
                     <img id="avatarImgPreview" src="" alt="Аватар" class="w-12 h-12 rounded-2xl object-cover">
                     <span class="text-xs font-medium" style="color: var(--text-secondary);">Выбрано фото аватара</span>
                 </div>
                 <div id="avatarColorSwatches" class="flex items-center gap-2.5 flex-wrap"></div>
             </div>
+            <button id="btnSaveProfile" type="button" onclick="__saveProfile()" class="w-full py-3 rounded-full text-xs font-bold text-white" style="background: var(--accent);">Сохранить профиль</button>
+        </div>
+    </div>
+</div>
 
+<div id="settingsSheet" class="sheet-backdrop" onclick="if(event.target===this) __closeSheet('settingsSheet')">
+    <div class="sheet-panel p-5 pb-7">
+        <div class="flex items-center justify-between mb-3.5">
+            <h3 class="text-base font-extrabold">Настройки</h3>
+            <button onclick="__closeSheet('settingsSheet')" class="w-8 h-8 rounded-full flex items-center justify-center" style="background: var(--bg-card-subtle); color: var(--text-secondary);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="space-y-5">
             <div>
+                <div class="text-xs font-bold uppercase tracking-wider mb-2.5" style="color: var(--text-secondary);">Оформление</div>
+                <div class="p-1 rounded-2xl grid grid-cols-3 gap-1 mb-3" style="background: var(--bg-card-subtle);">
+                    <button type="button" onclick="__setTheme('light')" data-theme-opt="light" class="py-2 rounded-xl text-xs font-bold transition">Светлая</button>
+                    <button type="button" onclick="__setTheme('dark')" data-theme-opt="dark" class="py-2 rounded-xl text-xs font-bold transition">Тёмная</button>
+                    <button type="button" onclick="__setTheme('system')" data-theme-opt="system" class="py-2 rounded-xl text-xs font-bold transition">Система</button>
+                </div>
+                <label class="block text-xs font-medium mb-2" style="color: var(--text-secondary);">Акцентный цвет приложения</label>
+                <div id="accentColorSwatches" class="flex items-center gap-2.5 flex-wrap mb-3"></div>
+                <div class="flex items-center justify-between mt-3">
+                    <span class="text-xs font-semibold">Зимнее оформление</span>
+                    <button id="btnWinterToggle" type="button" onclick="__toggleWinter()" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-white" style="background: var(--accent);">Включить</button>
+                </div>
+                <label class="block text-xs font-medium mb-2 mt-3" style="color: var(--text-secondary);">Шапка профиля</label>
                 <div class="flex items-center justify-between mb-2">
-                    <label class="text-xs font-medium" style="color: var(--text-secondary);">Шапка профиля</label>
+                    <span class="text-[11px]" style="color: var(--text-muted);">Градиент или фото</span>
                     <div class="flex items-center gap-2">
-                        <button type="button" onclick="document.getElementById('bannerFileInput').click()" class="px-3 py-1 rounded-full text-[11px] font-bold text-white" style="background: var(--accent-violet);">
-                            Загрузить обложку
-                        </button>
-                        <button id="btnClearBannerImg" type="button" onclick="clearBannerImage()" class="hidden px-2.5 py-1 rounded-full text-[11px] font-semibold text-rose-500" style="background: var(--bg-card-subtle);">
-                            Убрать фото
-                        </button>
+                        <button type="button" onclick="document.getElementById('bannerFileInput').click()" class="px-3 py-1 rounded-full text-[11px] font-bold text-white" style="background: var(--accent-violet);">Загрузить обложку</button>
+                        <button id="btnClearBannerImg" type="button" onclick="__clearBanner()" class="hidden px-2.5 py-1 rounded-full text-[11px] font-semibold" style="background: var(--bg-card-subtle); color: var(--danger);">Убрать фото</button>
                     </div>
                 </div>
-                <input id="bannerFileInput" type="file" accept="image/*" class="hidden" onchange="handleBannerFileSelect(this)">
+                <input id="bannerFileInput" type="file" accept="image/*" class="hidden" onchange="__handleBanner(this)">
                 <div id="bannerImgPreviewBox" class="hidden mb-2 rounded-2xl overflow-hidden border" style="border-color: var(--border-subtle);">
                     <img id="bannerImgPreview" src="" alt="Шапка" class="w-full h-20 object-cover">
                 </div>
                 <div id="bannerSwatches" class="grid grid-cols-4 gap-2"></div>
             </div>
-
-            <button id="btnSaveProfile" onclick="saveProfileChanges()" class="w-full py-3 rounded-full text-xs font-bold text-white" style="background: var(--accent);">
-                Сохранить профиль
-            </button>
-
-            <div class="pt-3 border-t flex items-center justify-between gap-2" style="border-color: var(--border-subtle);">
-                <span class="text-xs font-semibold">Уведомления на телефон</span>
-                <button type="button" onclick="enablePushNotifications()" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-white" style="background: var(--accent);">
-                    Включить
-                </button>
+            <div class="pt-4 border-t" style="border-color: var(--border-subtle);">
+                <div class="text-xs font-bold uppercase tracking-wider mb-2.5" style="color: var(--text-secondary);">Уведомления</div>
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold">Push на телефон</span>
+                    <button type="button" onclick="__enablePush()" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-white" style="background: var(--accent);">Включить</button>
+                </div>
+                <div id="pushStatusText" class="text-[11px] mt-1.5" style="color: var(--text-secondary);"></div>
             </div>
-            <div id="pushStatusText" class="text-[11px]" style="color: var(--text-secondary);"></div>
-
             <div class="pt-4 border-t space-y-2.5" style="border-color: var(--border-subtle);">
-                <div class="text-xs font-bold">Смена пароля</div>
+                <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-secondary);">Аккаунт</div>
+                <div class="text-[11px]" style="color: var(--text-muted);">E-mail: <span id="settingsEmail">—</span></div>
                 <input id="oldPassInput" type="password" class="sfera-input" placeholder="Текущий пароль">
                 <input id="newPassInput" type="password" class="sfera-input" placeholder="Новый пароль (минимум 6 символов)">
-                <button id="btnChangePass" type="button" onclick="submitChangePassword()" class="w-full py-2.5 rounded-full text-xs font-bold border transition" style="background: var(--bg-card-subtle); border-color: var(--border-subtle);">
-                    Обновить пароль
-                </button>
+                <button id="btnChangePass" type="button" onclick="__changePass()" class="w-full py-2.5 rounded-full text-xs font-bold border transition" style="background: var(--bg-card-subtle); border-color: var(--border-subtle);">Обновить пароль</button>
+            </div>
+            <div class="pt-4 border-t space-y-2.5" style="border-color: var(--border-subtle);">
+                <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-secondary);">Данные</div>
+                <button type="button" onclick="__clearCache()" class="w-full py-2.5 rounded-full text-xs font-bold border transition" style="background: var(--bg-card-subtle); border-color: var(--border-subtle);">Очистить локальный кэш</button>
+            </div>
+            <div class="pt-4 border-t flex items-center justify-between" style="border-color: var(--border-subtle);">
+                <span class="text-[11px]" style="color: var(--text-muted);">SFERA 2.0 • Aimatov Silver Group</span>
+                <button type="button" onclick="__closeSheet('settingsSheet')" class="text-xs font-semibold" style="color: var(--accent);">Готово</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- ШТОРКА 5: СОЗДАНИЕ ГРУППЫ -->
-<div id="createGroupSheet" class="sheet-backdrop" onclick="if(event.target===this) closeSheet('createGroupSheet')">
+<div id="createGroupSheet" class="sheet-backdrop" onclick="if(event.target===this) __closeSheet('createGroupSheet')">
     <div class="sheet-panel p-5 pb-7">
         <div class="flex items-center justify-between mb-3">
             <h3 class="text-base font-extrabold">Новая группа</h3>
-            <button onclick="closeSheet('createGroupSheet')" class="w-8 h-8 rounded-full flex items-center justify-center" style="background: var(--bg-card-subtle);">
+            <button onclick="__closeSheet('createGroupSheet')" class="w-8 h-8 rounded-full flex items-center justify-center" style="background: var(--bg-card-subtle);">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
         </div>
         <div class="space-y-3">
             <input id="groupTitleInput" type="text" class="sfera-input" placeholder="Название группы">
             <div id="groupUsersChecklist" class="space-y-2 max-h-48 overflow-y-auto no-scrollbar"></div>
-            <button onclick="submitCreateGroup()" class="w-full py-3 rounded-full text-xs font-bold text-white" style="background: var(--accent);">
-                Создать группу
-            </button>
+            <button type="button" onclick="__submitGroup()" class="w-full py-3 rounded-full text-xs font-bold text-white" style="background: var(--accent);">Создать группу</button>
         </div>
     </div>
 </div>
 
-<!-- ШТОРКА 6: УВЕДОМЛЕНИЯ -->
-<div id="notifSheet" class="sheet-backdrop" onclick="if(event.target===this) closeSheet('notifSheet')">
+<div id="notifSheet" class="sheet-backdrop" onclick="if(event.target===this) __closeSheet('notifSheet')">
     <div class="sheet-panel p-5 pb-7">
         <div class="flex items-center justify-between mb-3">
             <h3 class="text-base font-extrabold">Уведомления</h3>
-            <button onclick="closeSheet('notifSheet')" class="w-8 h-8 rounded-full flex items-center justify-center" style="background: var(--bg-card-subtle);">
+            <button onclick="__closeSheet('notifSheet')" class="w-8 h-8 rounded-full flex items-center justify-center" style="background: var(--bg-card-subtle);">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
         </div>
@@ -765,1210 +627,1066 @@
     </div>
 </div>
 
-<!-- ТОСТ -->
 <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-[80] pointer-events-none opacity-0 transition-opacity duration-300">
     <div class="px-4 py-2 rounded-full text-xs font-semibold shadow-lg" style="background: var(--bg-card); border: 1px solid var(--accent); color: var(--text-primary);" id="toastMessage"></div>
 </div>
 
 <script>
-    const API_BASE = localStorage.getItem('sfera_api_url') || 'https://sfera-server.onrender.com';
-    const RESERVED_USERNAMES = ['asg', 'sfera', 'suport'];
+(function(){
+'use strict';
 
-    const ACCENT_COLORS = ['#10B981', '#8294FF', '#38BDF8', '#F59E0B', '#EC4899'];
-    const AVATAR_COLORS = ['#10B981', '#8294FF', '#38BDF8', '#0F766E', '#6366F1', '#EC4899', '#F59E0B', '#1F2937'];
-    const BANNER_GRADIENTS = [
-        'linear-gradient(135deg, #10B981 0%, #38BDF8 55%, #8294FF 100%)',
-        'linear-gradient(135deg, #0F766E 0%, #10B981 100%)',
-        'linear-gradient(135deg, #4F46E5 0%, #8294FF 55%, #38BDF8 100%)',
-        'linear-gradient(135deg, #111827 0%, #1E293B 60%, #10B981 100%)'
-    ];
+/* ============ CONFIG ============ */
+var API_BASE = (function(){
+  try {
+    var saved = window.localStorage ? window.localStorage.getItem('sfera_api_url') : null;
+    if (saved) return saved.replace(/\/+$/,'');
+  } catch(_){}
+  return 'https://sfera-server.onrender.com';
+})();
 
-    let authToken = localStorage.getItem('sfera_token') || '';
-    let currentUser = null;
-    let serverPosts = [];
-    let allUsersCache = [];
-    let savedIds = JSON.parse(localStorage.getItem('sfera_saved_ids') || '[]');
-    let currentTheme = localStorage.getItem('sfera_theme') || 'light';
-    let currentTab = 'home';
-    let currentFeedSub = 'for_you';
-    let currentProfSub = 'posts';
-    let createMode = 'post';
+/* ============ SAFE STORAGE ============ */
+var _mem = {};
+function sGet(k){ try { if (window.localStorage) { var v = window.localStorage.getItem(k); if (v !== null) return v; } } catch(_){} return (k in _mem) ? _mem[k] : null; }
+function sSet(k,v){ _mem[k] = String(v); try { if (window.localStorage) window.localStorage.setItem(k, String(v)); } catch(_){} }
+function sRem(k){ delete _mem[k]; try { if (window.localStorage) window.localStorage.removeItem(k); } catch(_){} }
 
-    let selectedMediaFile = null;
-    let selectedCommentMediaFile = null;
-    let activeCommentsPostId = null;
-    let activePublicUser = null;
-    let activeChatId = null;
-    let chatPollTimer = null;
-    let notifPollTimer = null;
+/* ============ STATE ============ */
+var state = {
+  user: null,
+  token: sGet('sfera_token') || '',
+  posts: [],
+  users: [],
+  chats: [],
+  notifications: [],
+  saved: [],
+  tab: 'home', feedSub: 'for_you', profSub: 'posts', mode: 'post',
+  selMedia: null, selCommentMedia: null,
+  activePostId: null, activePublicUser: null, activeChatId: null,
+  chatPoll: null, notifPoll: null,
+  themeMode: sGet('sfera_theme_mode') || 'light',
+  theme: 'light',
+  accent: sGet('sfera_accent') || '#47765A',
+  editAvatarColor: '#47765A',
+  editBanner: 'linear-gradient(135deg, #47765A 0%, #91B69A 55%, #E1EADF 100%)',
+  editAvatarFile: null, editBannerFile: null,
+  editKeepAvatar: '', editKeepBanner: ''
+};
 
-    let editSelectedAccent = localStorage.getItem('sfera_accent') || '#10B981';
-    let editSelectedAvatarColor = AVATAR_COLORS[0];
-    let editSelectedBanner = BANNER_GRADIENTS[0];
-    let editAvatarFile = null;
-    let editBannerFile = null;
-    let editKeepAvatarUrl = '';
-    let editKeepBannerUrl = '';
+var ACCENT_COLORS = ['#47765A','#91B69A','#E1EADF','#817F72','#B4544B'];
+var AVATAR_COLORS = ['#47765A','#91B69A','#263D2E','#817F72','#1D2B23','#E1EADF','#A2AA9F','#303C32'];
+var BANNER_GRADIENTS = [
+  'linear-gradient(135deg, #47765A 0%, #91B69A 55%, #E1EADF 100%)',
+  'linear-gradient(135deg, #263D2E 0%, #47765A 100%)',
+  'linear-gradient(135deg, #1B261F 0%, #303C32 55%, #91B69A 100%)',
+  'linear-gradient(135deg, #1D2B23 0%, #817F72 100%)'
+];
 
-    async function apiRequest(path, options = {}) {
-        const isFormData = options.body instanceof FormData;
-        const headers = isFormData ? { ...(options.headers || {}) } : { 'Content-Type': 'application/json', ...(options.headers || {}) };
-        if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
-        const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.detail || `Ошибка сервера (${res.status})`);
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function toast(msg){
+  var el=$('toastBanner'), m=$('toastMessage'); if(!el||!m) return;
+  m.textContent=msg; el.style.opacity='1';
+  clearTimeout(window.__t); window.__t=setTimeout(function(){ el.style.opacity='0'; }, 2800);
+}
+function relTime(iso){
+  if(!iso) return 'Только что';
+  var d=new Date(iso); if(isNaN(d.getTime())) return iso;
+  var m=Math.floor((Date.now()-d.getTime())/60000);
+  if(m<1) return 'Только что';
+  if(m<60) return m+' мин назад';
+  var h=Math.floor(m/60);
+  if(h<24) return h+' ч назад';
+  return d.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'});
+}
+function wordmark(size){
+  return '<span class="sfera-wordmark" style="font-size:'+size+'px" aria-label="SFERA">'+
+    '<span>S</span><span>F</span>'+
+    '<span class="e-bars"><span></span><span></span><span></span></span>'+
+    '<span>R</span><span>A</span></span>';
+}
+function resolveMediaUrl(url){
+  if(!url) return '';
+  if(/^https?:\/\//i.test(url) || url.indexOf('data:')===0) return url;
+  return API_BASE + (url.charAt(0)==='/' ? '' : '/') + url;
+}
+function avatarInner(u){
+  var n=u.display_name||u.username||'S';
+  if(u.avatar_url) return '<img src="'+esc(resolveMediaUrl(u.avatar_url))+'" alt="'+esc(n)+'" class="w-full h-full object-cover">';
+  return esc(String(n)[0].toUpperCase());
+}
+
+/* ============ API ============ */
+function apiRequest(path, options){
+  options = options || {};
+  var isForm = (typeof FormData !== 'undefined') && (options.body instanceof FormData);
+  var headers = Object.assign({}, options.headers || {});
+  if(!isForm && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+  if(state.token) headers['Authorization'] = 'Bearer ' + state.token;
+  var url = API_BASE + path;
+  return fetch(url, Object.assign({}, options, { headers: headers }))
+    .then(function(res){
+      return res.text().then(function(txt){
+        var data = {};
+        try { data = txt ? JSON.parse(txt) : {}; } catch(_) { data = {}; }
+        if(!res.ok){
+          var msg = (data && (data.detail || data.message)) || ('Ошибка сервера (' + res.status + ')');
+          throw new Error(msg);
+        }
         return data;
+      });
+    });
+}
+
+/* ============ THEME ============ */
+function resolveTheme(mode){
+  if(mode==='system'){ try { return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'; } catch(_){ return 'light'; } }
+  return mode;
+}
+function applyTheme(){
+  state.theme = resolveTheme(state.themeMode);
+  document.documentElement.setAttribute('data-theme', state.theme);
+  var isDark = state.theme==='dark';
+  var icon = isDark
+    ? '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="6.34" y1="17.66" x2="4.93" y2="19.07"/><line x1="19.07" y1="4.93" x2="17.66" y2="6.34"/></svg>'
+    : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  var slots=document.querySelectorAll('.theme-icon-slot');
+  for(var i=0;i<slots.length;i++) slots[i].innerHTML=icon;
+  renderThemeButtons();
+}
+function renderThemeButtons(){
+  var bs=document.querySelectorAll('[data-theme-opt]');
+  for(var i=0;i<bs.length;i++){
+    var b=bs[i], on=b.getAttribute('data-theme-opt')===state.themeMode;
+    b.style.background = on?'var(--bg-card)':'transparent';
+    b.style.color = on?'var(--text-primary)':'var(--text-secondary)';
+  }
+}
+function applyAccent(hex){
+  if(!hex) return;
+  state.accent=hex;
+  document.documentElement.style.setProperty('--accent',hex);
+  sSet('sfera_accent',hex);
+  var soft = hex==='#47765A'?'#E1EADF':hex==='#91B69A'?'#263D2E':hex==='#E1EADF'?'#E9E2D4':hex==='#817F72'?'#DED8CA':'#F2E1DF';
+  document.documentElement.style.setProperty('--accent-soft',soft);
+  renderSettingsSwatches();
+}
+
+/* ============ WINTER ============ */
+function isWinterOn(){ return sGet('sfera_winter') === '1'; }
+function renderWinter(){
+  var on = isWinterOn();
+  document.body.classList.toggle('winter-on', on);
+  var layer = $('snowLayer');
+  if(layer && on && !layer.dataset.built){
+    var html = '';
+    for(var i=0;i<48;i++){
+      var size = 2 + Math.random()*4;
+      var left = Math.random()*100;
+      var dur = 6 + Math.random()*10;
+      var delay = -Math.random()*10;
+      var op = 0.35 + Math.random()*0.5;
+      html += '<span style="left:'+left+'%;width:'+size+'px;height:'+size+'px;opacity:'+op+';animation-duration:'+dur+'s;animation-delay:'+delay+'s"></span>';
     }
+    layer.innerHTML = html;
+    layer.dataset.built = '1';
+  }
+  var row = $('garlandRow');
+  if(row && on && !row.dataset.built){
+    var g = '';
+    for(var j=0;j<18;j++) g += '<span></span>';
+    row.innerHTML = g;
+    row.dataset.built = '1';
+  }
+  var wm = document.querySelectorAll('.sfera-wordmark');
+  for(var k=0;k<wm.length;k++) wm[k].classList.toggle('winter', on);
+  var wb = $('btnWinterToggle');
+  if(wb){
+    wb.textContent = on ? 'Выключить' : 'Включить';
+    wb.style.background = on ? 'var(--bg-card-subtle)' : 'var(--accent)';
+    wb.style.color = on ? 'var(--text-primary)' : '#fff';
+  }
+}
+function toggleWinter(){
+  sSet('sfera_winter', isWinterOn() ? '0' : '1');
+  renderWinter();
+  toast(isWinterOn() ? 'Зимнее оформление включено' : 'Зимнее оформление выключено');
+}
 
-    function esc(s) {
-        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/* ============ AUTH ============ */
+function setAuthTab(tab){
+  var isLogin = tab==='login';
+  var bl=$('btnTabLogin'), br=$('btnTabReg');
+  if(bl) bl.style.background = isLogin?'var(--bg-card)':'transparent';
+  if(br) br.style.background = !isLogin?'var(--bg-card)':'transparent';
+  $('formLogin').classList.toggle('hidden', !isLogin);
+  $('formReg').classList.toggle('hidden', isLogin);
+}
+function checkUsername(){
+  var clean = ($('regUser').value||'').trim().replace(/^@+/,'').toLowerCase();
+  var st=$('regUserStatus');
+  if(!clean){ st.textContent=''; return false; }
+  if(!/^[a-z0-9_]{3,24}$/.test(clean)){ st.style.color='var(--danger)'; st.textContent='Только латиница a-z, цифры и _ (3–24 символа)'; return false; }
+  st.style.color='var(--accent)'; st.textContent='@'+clean+' будет проверен при регистрации';
+  return true;
+}
+function sendCode(){
+  var err=$('regErr'), info=$('regCodeInfo'); err.textContent=''; info.textContent='';
+  if(!checkUsername()){ err.textContent='Сначала укажите корректный @username.'; return; }
+  var username=($('regUser').value||'').trim().replace(/^@+/,'').toLowerCase();
+  var email=($('regEmail').value||'').trim();
+  if(!email){ err.textContent='Укажите email.'; return; }
+  var btn=$('btnSendCode'); btn.disabled=true;
+  apiRequest('/api/register/send-code', { method:'POST', body: JSON.stringify({ email: email, username: username }) })
+    .then(function(res){
+      info.textContent = res.message || 'Код отправлен на почту';
+      if(res.dev_code){ $('regCode').value = res.dev_code; info.textContent = 'Код: ' + res.dev_code; }
+    })
+    .catch(function(e){ err.textContent = e.message; })
+    .then(function(){ btn.disabled=false; });
+}
+function register(){
+  var err=$('regErr'); err.textContent='';
+  if(!checkUsername()){ err.textContent='Проверьте @username.'; return; }
+  var username=($('regUser').value||'').trim().replace(/^@+/,'').toLowerCase();
+  var display_name=($('regName').value||'').trim()||username;
+  var email=($('regEmail').value||'').trim();
+  var code=($('regCode').value||'').trim();
+  var password=$('regPass').value;
+  if(!email||!code||password.length<6){ err.textContent='Заполните email, код и пароль (от 6 символов).'; return; }
+  var btn=$('btnSubmitReg'); btn.disabled=true;
+  apiRequest('/api/register', { method:'POST', body: JSON.stringify({ email:email, username:username, password:password, code:code, display_name:display_name }) })
+    .then(function(res){
+      state.token = res.token || '';
+      sSet('sfera_token', state.token);
+      state.user = res.user || null;
+      enterApp();
+      toast('Добро пожаловать, @' + (state.user ? state.user.username : username));
+    })
+    .catch(function(e){ err.textContent=e.message; })
+    .then(function(){ btn.disabled=false; });
+}
+function login(){
+  var err=$('loginErr'); if(err) err.textContent='';
+  var loginRaw=($('loginUser').value||'').trim();
+  var pass=$('loginPass').value;
+  if(!loginRaw||!pass){ if(err) err.textContent='Введите логин и пароль.'; return; }
+  var btn=$('btnSubmitLogin'); btn.disabled=true;
+  apiRequest('/api/login', { method:'POST', body: JSON.stringify({ login: loginRaw, password: pass }) })
+    .then(function(res){
+      state.token = res.token || '';
+      sSet('sfera_token', state.token);
+      state.user = res.user || null;
+      enterApp();
+      toast('Вход выполнен: @' + (state.user ? state.user.username : loginRaw));
+    })
+    .catch(function(e){ if(err) err.textContent=e.message; })
+    .then(function(){ btn.disabled=false; });
+}
+function logout(){
+  apiRequest('/api/logout', { method:'POST' }).catch(function(){});
+  stopPolling();
+  state.token=''; state.user=null; state.posts=[]; state.chats=[]; state.notifications=[];
+  sRem('sfera_token');
+  hideKeyboardNav();
+  $('mainAppView').classList.add('hidden');
+  $('authView').classList.remove('hidden');
+  setAuthTab('login');
+}
+function enterApp(){
+  if(!state.user) return;
+  if(state.user.accent_color) applyAccent(state.user.accent_color);
+  $('authView').classList.add('hidden');
+  $('mainAppView').classList.remove('hidden');
+  updateTopAvatar();
+  renderWinter();
+  refreshAll();
+  startPolling();
+  switchTab('home');
+}
+
+/* ============ DATA ============ */
+function refreshAll(){
+  return Promise.all([
+    fetchPosts(),
+    fetchNotificationsBadge()
+  ]).then(function(){
+    if(state.tab==='home') renderHome();
+    if(state.tab==='explore') exploreSearch();
+    if(state.tab==='profile') renderProfile();
+  }).catch(function(e){ console.warn(e); });
+}
+function fetchPosts(){
+  return apiRequest('/api/posts')
+    .then(function(res){ state.posts = res.posts || []; })
+    .catch(function(e){ console.warn('posts', e); });
+}
+function fetchMe(){
+  return apiRequest('/api/me')
+    .then(function(res){ state.user = res.user || state.user; })
+    .catch(function(){});
+}
+function stopPolling(){
+  if(state.chatPoll){ clearInterval(state.chatPoll); state.chatPoll=null; }
+  if(state.notifPoll){ clearInterval(state.notifPoll); state.notifPoll=null; }
+}
+function startPolling(){
+  stopPolling();
+  state.notifPoll = setInterval(function(){ fetchNotificationsBadge(); }, 15000);
+}
+
+/* ============ NAV ============ */
+function switchTab(tab, focusSearch){
+  state.tab=tab;
+  var secs=document.querySelectorAll('.page-tab');
+  for(var i=0;i<secs.length;i++) secs[i].classList.add('hidden');
+  var sec=$('tab-'+tab); if(sec) sec.classList.remove('hidden');
+  var fb=$('homeFeedTabsBar'); if(fb) fb.classList.toggle('hidden', tab!=='home');
+  var btns=document.querySelectorAll('.bottom-nav-btn');
+  for(var j=0;j<btns.length;j++){ var on=btns[j].getAttribute('data-nav')===tab; btns[j].style.color=on?'var(--accent)':'var(--text-secondary)'; }
+  if(tab==='home') renderHome();
+  if(tab==='explore'){ exploreSearch(); if(focusSearch) setTimeout(function(){ var i=$('exploreSearchInput'); if(i) i.focus(); },100); }
+  if(tab==='chats'){ if(!state.activeChatId) loadChats(); }
+  if(tab==='profile'){ fetchMe().then(renderProfile); }
+  if(tab!=='chats'){ hideKeyboardNav(); stopChatPoll(); }
+}
+function setFeedSub(sub){
+  state.feedSub=sub;
+  var bs=document.querySelectorAll('.feed-subtab');
+  for(var i=0;i<bs.length;i++){
+    var b=bs[i], on=b.getAttribute('data-ftab')===sub;
+    b.style.color=on?'var(--text-primary)':'var(--text-secondary)';
+    var u=b.querySelector('.tab-underline'); if(u) u.classList.toggle('hidden',!on);
+  }
+  renderFeed();
+}
+function setProfileSub(sub){
+  state.profSub=sub;
+  var bs=document.querySelectorAll('.prof-subtab');
+  for(var i=0;i<bs.length;i++){
+    var b=bs[i], on=b.getAttribute('data-ptab')===sub;
+    b.style.color=on?'var(--text-primary)':'var(--text-secondary)';
+    var u=b.querySelector('.ptab-line'); if(u) u.classList.toggle('hidden',!on);
+  }
+  renderProfileSub();
+}
+
+/* ============ HOME ============ */
+function renderHome(){
+  if(state.user){
+    var mini=$('composerMiniAvatar');
+    if(mini){ mini.style.background=state.user.avatar_color||'var(--accent)'; mini.innerHTML=avatarInner(state.user); }
+  }
+  renderStories();
+  setFeedSub(state.feedSub);
+}
+function renderStories(){
+  var bar=$('spheresStoryBar'); if(!bar) return;
+  var add='<button onclick="__openCreate()" class="flex flex-col items-center gap-1.5 shrink-0"><div class="relative w-14 h-14 rounded-full flex items-center justify-center border" style="background:var(--bg-card-subtle);border-color:var(--border-subtle);color:var(--text-secondary);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full flex items-center justify-center text-white text-xs font-bold border-2" style="background:var(--accent);border-color:var(--bg-app);">+</span></div><span class="text-[11px] font-medium" style="color:var(--text-secondary);">Ваш момент</span></button>';
+  var users = (state.users && state.users.length ? state.users : []).slice(0,5);
+  var rest = users.map(function(u){
+    var me = state.user && u.username===state.user.username;
+    return '<button onclick="__openUser(\''+esc(u.username)+'\')" class="flex flex-col items-center gap-1.5 shrink-0"><div class="w-14 h-14 rounded-full p-[2.5px]" style="border:2px solid var(--accent);"><div class="w-full h-full rounded-full overflow-hidden flex items-center justify-center text-white font-bold text-sm" style="background:'+esc(u.avatar_color||'var(--accent)')+';">'+avatarInner(u)+'</div></div><span class="text-[11px] font-medium max-w-[64px] truncate">'+(me?'Вы':esc((u.display_name||u.username).split(' ')[0]))+'</span></button>';
+  }).join('');
+  bar.innerHTML=add+rest;
+}
+function buildPost(p){
+  var name=p.display_name||p.username;
+  var mine=state.user && p.username===state.user.username;
+  var saved=state.saved.indexOf(p.id)>=0;
+  var liked=p.user_reaction===1, disliked=p.user_reaction===-1;
+  var media='';
+  if(p.media_url && p.media_type!=='video'){
+    media='<div class="mt-3 rounded-2xl overflow-hidden"><img src="'+esc(resolveMediaUrl(p.media_url))+'" alt="Медиа" class="w-full max-h-[380px] object-cover" loading="lazy"></div>';
+  }
+  return '<article class="sfera-card p-4">'+
+    '<div class="flex items-start justify-between gap-2 mb-2.5">'+
+      '<div class="flex items-center gap-3 cursor-pointer" onclick="__openUser(\''+esc(p.username)+'\')">'+
+        '<div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center text-white font-bold text-sm shrink-0" style="background:'+esc(p.avatar_color||'var(--accent)')+';">'+avatarInner(p)+'</div>'+
+        '<div><div class="flex items-center gap-2 flex-wrap"><span class="font-bold text-[15px]">'+esc(name)+'</span><span class="text-xs font-semibold" style="color:var(--text-secondary);">@'+esc(p.username)+'</span></div><div class="text-[11px] mt-0.5" style="color:var(--text-secondary);">'+relTime(p.created_at)+'</div></div>'+
+      '</div>'+
+      '<div class="flex items-center gap-1">'+(mine?'<button onclick="__deletePost('+p.id+')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold" style="background:var(--bg-card-subtle);color:var(--danger);">Удалить</button>':'')+
+        '<button onclick="__toggleSave('+p.id+')" class="p-1.5 rounded-full" style="color:'+(saved?'var(--accent)':'var(--text-secondary)')+';" title="Сохранить"><svg width="16" height="16" viewBox="0 0 24 24" fill="'+(saved?'currentColor':'none')+'" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>'+
+      '</div>'+
+    '</div>'+
+    (p.content?'<p class="text-[14px] leading-relaxed whitespace-pre-wrap break-words" style="color:var(--text-primary);">'+esc(p.content)+'</p>':'')+
+    media+
+    '<div class="pt-2.5 mt-3 border-t flex items-center justify-between gap-2" style="border-color:var(--border-subtle);">'+
+      '<div class="flex items-center gap-4">'+
+        '<button onclick="__react('+p.id+',1)" class="flex items-center gap-1.5 text-xs font-semibold transition" style="color:'+(liked?'var(--accent)':'var(--text-secondary)')+';" title="Нравится"><svg width="18" height="18" viewBox="0 0 24 24" fill="'+(liked?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg><span>'+(p.likes_count||0)+'</span></button>'+
+        '<button onclick="__react('+p.id+',-1)" class="flex items-center gap-1.5 text-xs font-semibold transition" style="color:'+(disliked?'var(--danger)':'var(--text-secondary)')+';" title="Не нравится"><svg width="18" height="18" viewBox="0 0 24 24" fill="'+(disliked?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg><span>'+(p.dislikes_count||0)+'</span></button>'+
+      '</div>'+
+      '<button onclick="__openComments('+p.id+')" class="flex items-center gap-1.5 text-xs font-semibold transition" style="color:var(--text-secondary);" title="Комментарии"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>'+(p.comments_count||0)+'</span></button>'+
+    '</div></article>';
+}
+function renderFeed(){
+  var el=$('feedCardsList'); if(!el) return;
+  var list=state.posts.slice();
+  if(state.feedSub==='popular') list.sort(function(a,b){return (b.likes_count||0)-(a.likes_count||0);});
+  else if(state.feedSub==='following') list=list.filter(function(p){return p.author_followed||(state.user&&p.username===state.user.username);});
+  el.innerHTML=list.length?list.map(buildPost).join(''):'<div class="sfera-card p-6 text-center text-xs" style="color:var(--text-secondary);">Публикаций пока нет.</div>';
+}
+function react(postId,val){
+  if(!state.user) return;
+  apiRequest('/api/posts/'+postId+'/react', { method:'POST', body: JSON.stringify({ value: val }) })
+    .then(function(){ return fetchPosts(); })
+    .then(function(){
+      renderFeed();
+      if(state.tab==='explore') exploreSearch();
+      if(state.tab==='profile') renderProfile();
+    })
+    .catch(function(e){ toast(e.message); });
+}
+function deletePost(id){
+  apiRequest('/api/posts/'+id, { method:'DELETE' })
+    .then(function(){ return fetchPosts(); })
+    .then(function(){ renderHome(); if(state.tab==='profile') renderProfile(); toast('Публикация удалена'); })
+    .catch(function(e){ toast(e.message); });
+}
+function toggleSave(id){
+  var i=state.saved.indexOf(id);
+  if(i>=0){ state.saved.splice(i,1); toast('Убрано из сохранённого'); }
+  else { state.saved.push(id); toast('Добавлено в сохранённое'); }
+  if(state.user) sSet('sfera_saved_ids_'+state.user.username, JSON.stringify(state.saved));
+  renderFeed(); if(state.tab==='profile') renderProfileSub();
+}
+
+/* ============ PUBLIC PROFILE ============ */
+function openUser(name){
+  if(!name) return;
+  if(state.user && name===state.user.username){ closeSheet('userProfileSheet'); switchTab('profile'); return; }
+  apiRequest('/api/users/'+encodeURIComponent(name))
+    .then(function(res){
+      var u=res.user; if(!u) throw new Error('Пользователь не найден');
+      state.activePublicUser=u;
+      var banner=$('pubUserBanner');
+      banner.style.background=u.banner_url?('url("'+resolveMediaUrl(u.banner_url)+'") center/cover no-repeat'):(u.banner_style||BANNER_GRADIENTS[0]);
+      var av=$('pubUserAvatar'); av.style.background=u.avatar_color||'var(--accent)'; av.innerHTML=avatarInner(u);
+      $('pubUserName').textContent=u.display_name||u.username;
+      $('pubUserHandle').textContent='@'+u.username;
+      $('pubUserBio').textContent=u.bio||'Пользователь пока не добавил описание.';
+      $('pubUserPostsCount').textContent=u.posts_count||0;
+      $('pubUserFollowersCount').textContent=u.followers_count||0;
+      $('pubUserFollowingCount').textContent=u.following_count||0;
+      updateFollowBtn(!!u.is_following);
+      var list=state.posts.filter(function(p){return p.username===u.username;});
+      $('pubUserPostsList').innerHTML=list.length?list.map(buildPost).join(''):'<div class="p-4 rounded-2xl text-center text-xs" style="background:var(--bg-card-subtle);color:var(--text-secondary);">Публикаций пока нет</div>';
+      openSheet('userProfileSheet');
+    })
+    .catch(function(e){ toast(e.message); });
+}
+function updateFollowBtn(on){
+  var b=$('btnFollowUser');
+  if(on){ b.textContent='Вы подписаны'; b.style.background='var(--bg-card-subtle)'; b.style.color='var(--text-primary)'; }
+  else { b.textContent='Подписаться'; b.style.background='var(--accent)'; b.style.color='#fff'; }
+}
+function toggleFollow(){
+  if(!state.activePublicUser) return;
+  apiRequest('/api/users/'+encodeURIComponent(state.activePublicUser.username)+'/follow', { method:'POST' })
+    .then(function(res){
+      state.activePublicUser.is_following=res.following;
+      state.activePublicUser.followers_count=res.followers_count;
+      updateFollowBtn(!!res.following);
+      $('pubUserFollowersCount').textContent=res.followers_count;
+      toast(res.following?'Подписка на @'+state.activePublicUser.username:'Отписка от @'+state.activePublicUser.username);
+    })
+    .catch(function(e){ toast(e.message); });
+}
+function startChat(){
+  if(!state.activePublicUser) return;
+  var uname=state.activePublicUser.username;
+  closeSheet('userProfileSheet');
+  apiRequest('/api/chats/direct', { method:'POST', body: JSON.stringify({ username: uname }) })
+    .then(function(chat){
+      switchTab('chats');
+      openChat(chat.chat_id, chat.title, chat.is_group?'Группа':('@'+chat.peer_username), chat.avatar_color, chat.avatar_url);
+    })
+    .catch(function(e){ toast(e.message); });
+}
+
+/* ============ COMMENTS ============ */
+function openComments(postId){
+  state.activePostId=postId; clearCommentMedia();
+  $('commentsSheetList').innerHTML='<div class="text-xs text-center py-6" style="color:var(--text-secondary);">Загрузка...</div>';
+  openSheet('commentsSheet');
+  apiRequest('/api/posts/'+postId+'/comments')
+    .then(function(res){ renderComments(res.comments||[]); })
+    .catch(function(e){ $('commentsSheetList').innerHTML='<div class="text-xs text-center py-6" style="color:var(--danger);">'+esc(e.message)+'</div>'; });
+}
+function renderComments(list){
+  var box=$('commentsSheetList');
+  if(!list.length){ box.innerHTML='<div class="text-xs text-center py-6" style="color:var(--text-secondary);">Пока нет комментариев. Напишите первый!</div>'; return; }
+  box.innerHTML=list.map(function(c){
+    var m=c.media_url?'<div class="mt-2 rounded-xl overflow-hidden"><img src="'+esc(resolveMediaUrl(c.media_url))+'" alt="Медиа" class="w-full max-h-[220px] object-cover" loading="lazy"></div>':'';
+    return '<div class="p-3.5 rounded-2xl" style="background:var(--bg-card-subtle);"><div class="flex items-center justify-between mb-1"><button onclick="__closeSheet(\'commentsSheet\');__openUser(\''+esc(c.username)+'\')" class="text-xs font-bold">'+esc(c.display_name||c.username)+' <span class="font-normal opacity-70">@'+esc(c.username)+'</span></button><span class="text-[11px]" style="color:var(--text-secondary);">'+relTime(c.created_at)+'</span></div>'+(c.content?'<p class="text-xs leading-relaxed whitespace-pre-wrap">'+esc(c.content)+'</p>':'')+m+'</div>';
+  }).join('');
+}
+function handleCommentMedia(input){
+  var f=input.files&&input.files[0]; if(!f) return;
+  state.selCommentMedia=f;
+  $('commentMediaPreviewContent').innerHTML='<img src="'+URL.createObjectURL(f)+'" alt="Предпросмотр" class="w-full max-h-[160px] object-cover">';
+  $('commentMediaPreviewWrap').classList.remove('hidden');
+}
+function clearCommentMedia(){
+  state.selCommentMedia=null;
+  var inp=$('commentMediaInput'); if(inp) inp.value='';
+  $('commentMediaPreviewWrap').classList.add('hidden');
+  $('commentMediaPreviewContent').innerHTML='';
+}
+function postComment(){
+  var inp=$('newCommentInput'); var content=(inp.value||'').trim();
+  if((!content&&!state.selCommentMedia)||!state.activePostId) return;
+  var btn=$('btnSendComment'); btn.disabled=true;
+  var media_url=null, media_type=null;
+  var chain = Promise.resolve();
+  if(state.selCommentMedia){
+    var fd=new FormData(); fd.append('file', state.selCommentMedia);
+    chain = chain.then(function(){ return apiRequest('/api/upload?width=1200', { method:'POST', body: fd }); })
+      .then(function(up){ media_url=up.url; media_type=up.media_type; });
+  }
+  chain
+    .then(function(){
+      return apiRequest('/api/posts/'+state.activePostId+'/comments', {
+        method:'POST',
+        body: JSON.stringify({ content: content, media_url: media_url, media_type: media_type })
+      });
+    })
+    .then(function(){
+      inp.value=''; clearCommentMedia();
+      return apiRequest('/api/posts/'+state.activePostId+'/comments');
+    })
+    .then(function(res){ renderComments(res.comments||[]); return fetchPosts(); })
+    .then(function(){ renderFeed(); })
+    .catch(function(e){ toast(e.message); })
+    .then(function(){ btn.disabled=false; });
+}
+
+/* ============ CHATS ============ */
+function loadChats(){
+  $('chatsListContainer').classList.remove('hidden');
+  $('chatRoomContainer').classList.add('hidden');
+  state.activeChatId=null;
+  var box=$('chatThreadsList');
+  box.innerHTML='<div class="sfera-card p-6 text-center text-xs" style="color:var(--text-secondary);">Загрузка...</div>';
+  apiRequest('/api/chats')
+    .then(function(res){
+      var list=res.chats||[];
+      if(!list.length){ box.innerHTML='<div class="sfera-card p-6 text-center text-xs" style="color:var(--text-secondary);">Чатов пока нет. Откройте профиль пользователя или создайте группу.</div>'; return; }
+      box.innerHTML=list.map(function(c){
+        return '<div onclick="__openChat('+c.id+',\''+esc(c.title)+'\',\''+esc(c.is_group?('Группа · '+c.members_count+' уч.'):('@'+c.peer_username))+'\',\''+esc(c.avatar_color)+'\',\''+esc(c.avatar_url)+'\')" class="sfera-card p-3.5 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] transition"><div class="flex items-center gap-3 min-w-0"><div class="w-11 h-11 rounded-full overflow-hidden flex items-center justify-center text-white font-bold text-sm shrink-0" style="background:'+esc(c.avatar_color||'var(--accent)')+';">'+avatarInner({display_name:c.title,avatar_url:c.avatar_url})+'</div><div class="min-w-0"><div class="flex items-center gap-2"><span class="font-bold text-sm truncate">'+esc(c.title)+'</span><span class="text-[11px] shrink-0" style="color:var(--text-secondary);">'+relTime(c.last_time)+'</span></div><div class="text-xs truncate mt-0.5" style="color:var(--text-secondary);">'+esc(c.last_message||'Чат создан')+'</div></div></div></div>';
+      }).join('');
+    })
+    .catch(function(e){ box.innerHTML='<div class="sfera-card p-5 text-center text-xs" style="color:var(--danger);">'+esc(e.message)+'</div>'; });
+}
+function openCreateGroup(){
+  $('groupTitleInput').value='';
+  var box=$('groupUsersChecklist');
+  box.innerHTML='<div class="text-xs" style="color:var(--text-secondary);">Загрузка...</div>';
+  apiRequest('/api/users/search?q=')
+    .then(function(res){
+      var list=(res.users||[]).filter(function(u){return !state.user||u.username!==state.user.username;});
+      if(!list.length){ box.innerHTML='<div class="text-xs" style="color:var(--text-secondary);">Других пользователей пока нет.</div>'; return; }
+      box.innerHTML=list.map(function(u){
+        return '<label class="flex items-center gap-2.5 p-2.5 rounded-xl cursor-pointer" style="background:var(--bg-card-subtle);"><input type="checkbox" class="group-user-cb w-4 h-4" value="'+esc(u.username)+'"><span class="text-xs font-semibold">'+esc(u.display_name||u.username)+' <span class="opacity-65">@'+esc(u.username)+'</span></span></label>';
+      }).join('');
+    })
+    .catch(function(e){ box.innerHTML='<div class="text-xs" style="color:var(--danger);">'+esc(e.message)+'</div>'; });
+  openSheet('createGroupSheet');
+}
+function submitGroup(){
+  var title=($('groupTitleInput').value||'').trim();
+  var cbs=document.querySelectorAll('.group-user-cb:checked');
+  var names=[]; for(var i=0;i<cbs.length;i++) names.push(cbs[i].value);
+  if(!title){ toast('Введите название группы'); return; }
+  apiRequest('/api/chats/group', { method:'POST', body: JSON.stringify({ title: title, usernames: names }) })
+    .then(function(res){
+      closeSheet('createGroupSheet');
+      loadChats();
+      openChat(res.chat_id, res.title, 'Группа · '+res.members_count+' уч.', '#47765A', '');
+      toast('Группа создана');
+    })
+    .catch(function(e){ toast(e.message); });
+}
+function openChat(id,title,sub,color,av){
+  state.activeChatId=id;
+  $('chatsListContainer').classList.add('hidden');
+  $('chatRoomContainer').classList.remove('hidden');
+  var a=$('chatRoomAvatar'); a.style.background=color||'var(--accent)'; a.innerHTML=avatarInner({display_name:title,avatar_url:av});
+  $('chatRoomName').textContent=title;
+  $('chatRoomSub').textContent=sub||'';
+  loadChatMsgs(true);
+  stopChatPoll();
+  state.chatPoll=setInterval(function(){ loadChatMsgs(false); }, 5000);
+}
+function stopChatPoll(){
+  if(state.chatPoll){ clearInterval(state.chatPoll); state.chatPoll=null; }
+}
+function closeChat(){ stopChatPoll(); state.activeChatId=null; loadChats(); }
+function loadChatMsgs(scroll){
+  if(!state.activeChatId) return;
+  apiRequest('/api/chats/'+state.activeChatId+'/messages')
+    .then(function(res){
+      var msgs=res.messages||[];
+      var box=$('chatRoomMessages');
+      if(!msgs.length){ box.innerHTML='<div class="text-xs text-center py-8" style="color:var(--text-secondary);">Напишите первое сообщение</div>'; return; }
+      box.innerHTML=msgs.map(function(m){
+        var out=state.user && m.sender_username===state.user.username;
+        return '<div class="flex '+(out?'justify-end':'justify-start')+'"><div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed '+(out?'text-white':'')+'" style="'+(out?'background:var(--accent);':'background:var(--bg-card-subtle);')+'">'+(out?'':'<div class="text-[10px] font-bold opacity-75 mb-0.5">'+esc(m.sender_name||m.sender_username)+'</div>')+'<div class="whitespace-pre-wrap break-words">'+esc(m.content)+'</div><div class="text-[9px] mt-1 opacity-75 text-right">'+relTime(m.created_at)+'</div></div></div>';
+      }).join('');
+      if(scroll) box.scrollTop=box.scrollHeight;
+    })
+    .catch(function(e){ console.warn(e); });
+}
+function sendChat(){
+  var inp=$('chatMsgInput'); var content=(inp.value||'').trim();
+  if(!content||!state.activeChatId) return;
+  var btn=$('btnSendChatMsg'); btn.disabled=true;
+  apiRequest('/api/chats/'+state.activeChatId+'/messages', { method:'POST', body: JSON.stringify({ content: content }) })
+    .then(function(){ inp.value=''; return loadChatMsgs(true); })
+    .catch(function(e){ toast(e.message); })
+    .then(function(){ btn.disabled=false; });
+}
+
+/* ============ EXPLORE ============ */
+var _exploreTimer=null;
+function exploreInput(){ clearTimeout(_exploreTimer); _exploreTimer=setTimeout(exploreSearch,250); }
+function exploreSearch(){
+  var q=($('exploreSearchInput').value||'').trim().toLowerCase();
+  apiRequest('/api/users/search?q='+encodeURIComponent(q))
+    .then(function(res){
+      state.users=res.users||[];
+      $('foundUsersList').innerHTML=state.users.length?state.users.map(function(u){
+        return '<div onclick="__openUser(\''+esc(u.username)+'\')" class="sfera-card p-3 flex items-center justify-between gap-3 cursor-pointer"><div class="flex items-center gap-3 min-w-0"><div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center text-white font-bold text-sm shrink-0" style="background:'+esc(u.avatar_color||'var(--accent)')+';">'+avatarInner(u)+'</div><div class="min-w-0"><div class="font-bold text-xs truncate">'+esc(u.display_name||u.username)+'</div><div class="text-[11px] truncate" style="color:var(--text-secondary);">@'+esc(u.username)+' · Постов: '+(u.posts_count||0)+'</div></div></div><span class="text-[11px] font-bold px-2.5 py-1 rounded-full" style="background:var(--bg-card-subtle);color:var(--accent);">Профиль</span></div>';
+      }).join(''):'<div class="sfera-card p-4 text-center text-xs" style="color:var(--text-secondary);">Пользователи не найдены.</div>';
+    })
+    .catch(function(e){ $('foundUsersList').innerHTML='<div class="sfera-card p-4 text-center text-xs" style="color:var(--danger);">'+esc(e.message)+'</div>'; });
+
+  var posts=state.posts.filter(function(p){ return !q||(p.content||'').toLowerCase().indexOf(q)>=0||(p.username||'').toLowerCase().indexOf(q)>=0||(p.display_name||'').toLowerCase().indexOf(q)>=0; });
+  $('explorePostsList').innerHTML=posts.length?posts.map(buildPost).join(''):'<div class="sfera-card p-5 text-center text-xs" style="color:var(--text-secondary);">Публикаций не найдено.</div>';
+}
+
+/* ============ PROFILE ============ */
+function updateTopAvatar(){
+  if(!state.user) return;
+  var b=$('topProfileBtn'); if(!b) return;
+  b.style.background=state.user.avatar_color||'var(--accent-violet)';
+  b.innerHTML=state.user.avatar_url?'<img src="'+esc(resolveMediaUrl(state.user.avatar_url))+'" alt="Профиль" class="w-full h-full object-cover">':'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+}
+function renderProfile(){
+  if(!state.user) return;
+  var u=state.user;
+  var b=$('profBanner'); b.style.background=u.banner_url?('url("'+resolveMediaUrl(u.banner_url)+'") center/cover no-repeat'):(u.banner_style||BANNER_GRADIENTS[0]);
+  var av=$('profAvatar'); av.style.background=u.avatar_color||'var(--accent)'; av.innerHTML=avatarInner(u);
+  $('profDisplayName').textContent=u.display_name||u.username;
+  $('profUsernameRow').textContent='@'+u.username;
+  var br=$('profBirthRow');
+  if(u.birth_date){ var d=new Date(u.birth_date); br.textContent='День рождения: '+d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'}); br.classList.remove('hidden'); }
+  else br.classList.add('hidden');
+  $('profBioText').textContent=u.bio||'Описание профиля пока не заполнено.';
+  $('profPostsCount').textContent=u.posts_count||0;
+  $('profFollowersCount').textContent=u.followers_count||0;
+  $('profFollowingCount').textContent=u.following_count||0;
+  renderProfileSub();
+}
+function renderProfileSub(){
+  var list;
+  if(state.profSub==='saved'){
+    list=state.posts.filter(function(p){return state.saved.indexOf(p.id)>=0;});
+  } else {
+    list=state.posts.filter(function(p){return state.user && p.username===state.user.username;});
+  }
+  $('profileSubContent').innerHTML=list.length?list.map(buildPost).join(''):'<div class="sfera-card p-5 text-center text-xs" style="color:var(--text-secondary);">Пусто</div>';
+}
+function openEditProfile(){
+  if(!state.user) return;
+  $('editFirstNameInput').value=state.user.first_name||'';
+  $('editLastNameInput').value=state.user.last_name||'';
+  $('editBirthDateInput').value=state.user.birth_date||'';
+  $('editBioInput').value=state.user.bio||'';
+  state.editAvatarColor=state.user.avatar_color||AVATAR_COLORS[0];
+  state.editAvatarFile=null;
+  state.editKeepAvatar=state.user.avatar_url||'';
+  $('avatarImgPreviewBox').classList.toggle('hidden',!state.editKeepAvatar);
+  $('btnClearAvatarImg').classList.toggle('hidden',!state.editKeepAvatar);
+  if(state.editKeepAvatar) $('avatarImgPreview').src=resolveMediaUrl(state.editKeepAvatar);
+  renderAvatarSwatches();
+  openSheet('editProfileSheet');
+}
+function handleAvatar(input){
+  var f=input.files&&input.files[0]; if(!f) return;
+  state.editAvatarFile=f;
+  $('avatarImgPreview').src=URL.createObjectURL(f);
+  $('avatarImgPreviewBox').classList.remove('hidden');
+  $('btnClearAvatarImg').classList.remove('hidden');
+}
+function clearAvatar(){
+  state.editAvatarFile=null; state.editKeepAvatar='';
+  $('avatarFileInput').value='';
+  $('avatarImgPreviewBox').classList.add('hidden');
+  $('btnClearAvatarImg').classList.add('hidden');
+}
+function renderAvatarSwatches(){
+  $('avatarColorSwatches').innerHTML=AVATAR_COLORS.map(function(c){
+    return '<button type="button" onclick="__setAvatarColor(\''+c+'\')" class="swatch-btn '+(state.editAvatarColor===c?'active':'')+'" style="background:'+c+';"></button>';
+  }).join('');
+}
+function setAvatarColor(c){ state.editAvatarColor=c; renderAvatarSwatches(); }
+function saveProfile(){
+  var fn=($('editFirstNameInput').value||'').trim();
+  var ln=($('editLastNameInput').value||'').trim();
+  var bd=$('editBirthDateInput').value||'';
+  var bio=($('editBioInput').value||'').trim();
+  if(!fn&&!ln){ toast('Укажите имя'); return; }
+  var btn=$('btnSaveProfile'); btn.disabled=true;
+  var avatar_url=state.editKeepAvatar;
+  var chain=Promise.resolve();
+  if(state.editAvatarFile){
+    var fd=new FormData(); fd.append('file', state.editAvatarFile);
+    chain=chain.then(function(){ return apiRequest('/api/upload?width=300', { method:'POST', body: fd }); })
+      .then(function(up){ avatar_url=up.url; });
+  }
+  chain.then(function(){
+    var payload={
+      display_name: [fn,ln].filter(Boolean).join(' '),
+      first_name: fn, last_name: ln, birth_date: bd, bio: bio,
+      avatar_color: state.editAvatarColor, avatar_url: avatar_url
+    };
+    return apiRequest('/api/me', { method:'PATCH', body: JSON.stringify(payload) });
+  })
+  .then(function(res){
+    state.user=res.user||state.user;
+    updateTopAvatar(); closeSheet('editProfileSheet'); renderProfile();
+    return fetchPosts();
+  })
+  .then(function(){ renderHome(); toast('Профиль сохранён'); })
+  .catch(function(e){ toast(e.message); })
+  .then(function(){ btn.disabled=false; });
+}
+
+/* ============ SETTINGS ============ */
+function openSettings(){
+  if(!state.user) return;
+  $('settingsEmail').textContent=state.user.email||'—';
+  $('pushStatusText').textContent='';
+  state.editBanner=state.user.banner_style||BANNER_GRADIENTS[0];
+  state.editBannerFile=null; state.editKeepBanner=state.user.banner_url||'';
+  $('bannerImgPreviewBox').classList.toggle('hidden',!state.editKeepBanner);
+  $('btnClearBannerImg').classList.toggle('hidden',!state.editKeepBanner);
+  if(state.editKeepBanner) $('bannerImgPreview').src=resolveMediaUrl(state.editKeepBanner);
+  renderThemeButtons(); renderSettingsSwatches(); renderWinter();
+  openSheet('settingsSheet');
+}
+function renderSettingsSwatches(){
+  $('accentColorSwatches').innerHTML=ACCENT_COLORS.map(function(c){
+    return '<button type="button" onclick="__applyAccent(\''+c+'\');renderSettingsSwatches();" class="swatch-btn '+(state.accent===c?'active':'')+'" style="background:'+c+';"></button>';
+  }).join('');
+  $('bannerSwatches').innerHTML=BANNER_GRADIENTS.map(function(g){
+    var on=state.editBanner===g&&!state.editKeepBanner&&!state.editBannerFile;
+    return '<button type="button" onclick="__setBanner(\''+g+'\')" class="h-10 rounded-xl border-2 transition '+(on?'scale-105':'')+'" style="background:'+g+';border-color:'+(on?'var(--text-primary)':'transparent')+';"></button>';
+  }).join('');
+}
+function setBanner(g){
+  state.editBanner=g; state.editKeepBanner=''; state.editBannerFile=null;
+  $('bannerImgPreviewBox').classList.add('hidden');
+  $('btnClearBannerImg').classList.add('hidden');
+  renderSettingsSwatches();
+}
+function handleBanner(input){
+  var f=input.files&&input.files[0]; if(!f) return;
+  state.editBannerFile=f;
+  $('bannerImgPreview').src=URL.createObjectURL(f);
+  $('bannerImgPreviewBox').classList.remove('hidden');
+  $('btnClearBannerImg').classList.remove('hidden');
+}
+function clearBanner(){
+  state.editBannerFile=null; state.editKeepBanner='';
+  $('bannerFileInput').value='';
+  $('bannerImgPreviewBox').classList.add('hidden');
+  $('btnClearBannerImg').classList.add('hidden');
+}
+function saveBannerOnClose(){
+  if(!state.user) return;
+  var chain=Promise.resolve();
+  var banner_url=state.editKeepBanner;
+  if(state.editBannerFile){
+    var fd=new FormData(); fd.append('file', state.editBannerFile);
+    chain=chain.then(function(){ return apiRequest('/api/upload?width=1600', { method:'POST', body: fd }); })
+      .then(function(up){ banner_url=up.url; });
+  }
+  chain.then(function(){
+    return apiRequest('/api/me', { method:'PATCH', body: JSON.stringify({
+      display_name: state.user.display_name||state.user.username,
+      bio: state.user.bio||'',
+      banner_style: state.editBanner,
+      banner_url: banner_url,
+      accent_color: state.accent
+    })});
+  })
+  .then(function(res){
+    state.user=res.user||state.user;
+    updateTopAvatar();
+    if(state.tab==='profile') renderProfile();
+  })
+  .catch(function(e){ toast(e.message); });
+}
+function changePass(){
+  var oldP=$('oldPassInput').value, newP=$('newPassInput').value;
+  if(!oldP||newP.length<6){ toast('Введите текущий пароль и новый (от 6 символов)'); return; }
+  var btn=$('btnChangePass'); btn.disabled=true;
+  apiRequest('/api/me/password', { method:'POST', body: JSON.stringify({ old_password: oldP, new_password: newP }) })
+    .then(function(){ $('oldPassInput').value=''; $('newPassInput').value=''; toast('Пароль успешно изменён'); })
+    .catch(function(e){ toast(e.message); })
+    .then(function(){ btn.disabled=false; });
+}
+function clearCache(){ if(state.user) sRem('sfera_saved_ids_'+state.user.username); state.saved=[]; toast('Локальный кэш очищен'); }
+function enablePush(){
+  var statusEl=$('pushStatusText');
+  if(!('serviceWorker' in navigator) || !('PushManager' in window)){ statusEl.textContent='Браузер не поддерживает Web Push.'; return; }
+  apiRequest('/api/config')
+    .then(function(cfg){
+      if(!cfg.vapid_public_key){ statusEl.textContent='На сервере не задан VAPID_PUBLIC_KEY.'; return null; }
+      return Notification.requestPermission().then(function(perm){
+        if(perm!=='granted'){ statusEl.textContent='Разрешение на уведомления не выдано.'; return null; }
+        return navigator.serviceWorker.ready.then(function(reg){
+          return reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey: urlBase64ToUint8Array(cfg.vapid_public_key) });
+        }).then(function(sub){
+          var jsonSub=sub.toJSON();
+          return apiRequest('/api/push/subscribe', { method:'POST', body: JSON.stringify({
+            endpoint: jsonSub.endpoint, p256dh: jsonSub.keys.p256dh, auth: jsonSub.keys.auth
+          })});
+        }).then(function(){ statusEl.textContent='Фоновые уведомления включены!'; toast('Уведомления подключены'); });
+      });
+    })
+    .catch(function(e){ statusEl.textContent=e.message; });
+}
+function urlBase64ToUint8Array(base64String){
+  var padding='='.repeat((4 - (base64String.length % 4)) % 4);
+  var base64=(base64String+padding).replace(/-/g,'+').replace(/_/g,'/');
+  var rawData=window.atob(base64);
+  var out=new Uint8Array(rawData.length);
+  for(var i=0;i<rawData.length;++i) out[i]=rawData.charCodeAt(i);
+  return out;
+}
+
+/* ============ NOTIFICATIONS ============ */
+function fetchNotificationsBadge(){
+  if(!state.token) return Promise.resolve([]);
+  return apiRequest('/api/notifications')
+    .then(function(res){
+      state.notifications=res.notifications||[];
+      var unread=res.unread_count||0;
+      var b=$('notifBadge');
+      if(b){ if(unread>0){ b.textContent=unread>99?'99+':String(unread); b.classList.remove('hidden'); } else b.classList.add('hidden'); }
+      return state.notifications;
+    })
+    .catch(function(){ return []; });
+}
+function openNotif(){
+  openSheet('notifSheet');
+  var box=$('notifSheetList');
+  box.innerHTML='<div class="text-xs text-center py-6" style="color:var(--text-secondary);">Загрузка...</div>';
+  apiRequest('/api/notifications')
+    .then(function(res){
+      var list=res.notifications||[];
+      state.notifications=list;
+      if(!list.length){ box.innerHTML='<div class="p-4 rounded-2xl text-xs text-center" style="background:var(--bg-card-subtle);color:var(--text-secondary);">Новых уведомлений пока нет.</div>'; return; }
+      box.innerHTML=list.map(function(n){
+        return '<div onclick="__handleNotif(\''+esc(n.type)+'\',\''+esc(n.actor_username||'')+'\','+(n.ref_id||0)+')" class="p-3.5 rounded-2xl cursor-pointer transition border" style="background:'+(n.is_read?'var(--bg-card-subtle)':'var(--accent-soft)')+';border-color:'+(n.is_read?'transparent':'var(--accent)')+';"><div class="text-xs font-medium leading-relaxed">'+esc(n.text)+'</div><div class="text-[10px] mt-1" style="color:var(--text-secondary);">'+relTime(n.created_at)+'</div></div>';
+      }).join('');
+      apiRequest('/api/notifications/read', { method:'POST' }).catch(function(){});
+      var b=$('notifBadge'); if(b) b.classList.add('hidden');
+    })
+    .catch(function(e){ box.innerHTML='<div class="text-xs text-center py-6" style="color:var(--danger);">'+esc(e.message)+'</div>'; });
+}
+function handleNotif(type, actorUsername, refId){
+  closeSheet('notifSheet');
+  if(type==='message') switchTab('chats');
+  else if(type==='comment'&&refId) openComments(refId);
+  else if(actorUsername) openUser(actorUsername);
+  else toast('Переход к событию');
+}
+
+/* ============ CREATE POST ============ */
+function openCreate(mode){
+  selectMode('post');
+  openSheet('createSheet');
+  if(mode==='media') setTimeout(function(){ $('mediaFileInput').click(); },220);
+}
+function selectMode(mode){
+  state.mode=mode;
+  var bs=document.querySelectorAll('.create-mode-pill');
+  for(var i=0;i<bs.length;i++){
+    var b=bs[i], on=b.getAttribute('data-cmode')===mode;
+    b.style.background=on?'var(--accent-soft)':'var(--bg-card-subtle)';
+    b.style.borderColor=on?'var(--accent)':'transparent';
+  }
+}
+function handleMedia(input){
+  var f=input.files&&input.files[0]; if(!f) return;
+  state.selMedia=f;
+  $('mediaPreviewContent').innerHTML='<img src="'+URL.createObjectURL(f)+'" alt="Предпросмотр" class="w-full max-h-[220px] object-cover">';
+  $('mediaPreviewWrap').classList.remove('hidden');
+}
+function clearMedia(){
+  state.selMedia=null; $('mediaFileInput').value='';
+  $('mediaPreviewWrap').classList.add('hidden'); $('mediaPreviewContent').innerHTML='';
+}
+function submitPost(){
+  var text=($('createTextarea').value||'').trim();
+  if(!text&&!state.selMedia){ toast('Добавьте текст или фото'); return; }
+  var btn=$('btnPublishSubmit'); btn.disabled=true;
+  var chain=Promise.resolve();
+  var media_url=null, media_type=null;
+  if(state.selMedia){
+    var fd=new FormData(); fd.append('file', state.selMedia);
+    chain=chain.then(function(){ return apiRequest('/api/upload?width=1600', { method:'POST', body: fd }); })
+      .then(function(up){ media_url=up.url; media_type=up.media_type; });
+  }
+  chain.then(function(){
+    return apiRequest('/api/posts', { method:'POST', body: JSON.stringify({ content: text, media_url: media_url, media_type: media_type }) });
+  })
+  .then(function(){
+    $('createTextarea').value=''; clearMedia(); closeSheet('createSheet');
+    return fetchPosts();
+  })
+  .then(function(){ switchTab('home'); toast('Опубликовано'); })
+  .catch(function(e){ toast(e.message); })
+  .then(function(){ btn.disabled=false; });
+}
+
+/* ============ SHEETS ============ */
+function openSheet(id){ var el=$(id); if(el) el.classList.add('open'); }
+function closeSheet(id){
+  if(id==='settingsSheet') saveBannerOnClose();
+  var el=$(id); if(el) el.classList.remove('open');
+  if(id==='settingsSheet'&&state.tab==='profile') renderProfile();
+}
+
+/* ============ KEYBOARD / CHAT ============ */
+function onChatFocus(){
+  var nav=document.querySelector('.bottom-nav-wrap');
+  if(nav) nav.classList.add('kb-hidden');
+  setTimeout(function(){ var b=$('chatRoomMessages'); if(b) b.scrollTop=b.scrollHeight; },150);
+}
+function hideKeyboardNav(){
+  var nav=document.querySelector('.bottom-nav-wrap');
+  if(nav) nav.classList.remove('kb-hidden');
+}
+function setupKeyboard(){
+  var input=$('chatMsgInput');
+  if(input){
+    input.addEventListener('focus', function(){
+      var nav=document.querySelector('.bottom-nav-wrap');
+      if(nav) nav.classList.add('kb-hidden');
+      setTimeout(function(){ var b=$('chatRoomMessages'); if(b) b.scrollTop=b.scrollHeight; },200);
+    });
+    input.addEventListener('blur', function(){
+      setTimeout(function(){
+        var kb=window.visualViewport?Math.max(0, window.innerHeight-window.visualViewport.height):0;
+        if(kb<80) hideKeyboardNav();
+      },150);
+    });
+  }
+  if(!window.visualViewport) return;
+  function onChange(){
+    var kb=Math.max(0, window.innerHeight - window.visualViewport.height);
+    document.documentElement.style.setProperty('--kb', kb+'px');
+    var nav=document.querySelector('.bottom-nav-wrap');
+    if(!nav) return;
+    var chatting = state.tab==='chats' && state.activeChatId;
+    if(kb>80 && chatting) nav.classList.add('kb-hidden');
+    else if(kb<80) nav.classList.remove('kb-hidden');
+    if(kb>80 && chatting){
+      setTimeout(function(){ var b=$('chatRoomMessages'); if(b) b.scrollTop=b.scrollHeight; },100);
     }
+  }
+  window.visualViewport.addEventListener('resize', onChange);
+  window.visualViewport.addEventListener('scroll', onChange);
+  onChange();
+}
 
-    function showToast(msg) {
-        const el = document.getElementById('toastBanner');
-        document.getElementById('toastMessage').textContent = msg;
-        el.style.opacity = '1';
-        clearTimeout(window._tTimer);
-        window._tTimer = setTimeout(() => { el.style.opacity = '0'; }, 2800);
+/* ============ EXPOSE ============ */
+window.__login=login;
+window.__register=register;
+window.__setAuthTab=setAuthTab;
+window.__checkUsername=checkUsername;
+window.__sendCode=sendCode;
+window.__toggleThemeQuick=function(){ state.themeMode=state.theme==='light'?'dark':'light'; sSet('sfera_theme_mode',state.themeMode); applyTheme(); };
+window.__setTheme=function(m){ state.themeMode=m; sSet('sfera_theme_mode',m); applyTheme(); };
+window.__applyAccent=applyAccent;
+window.__switchTab=switchTab;
+window.__setFeedSub=setFeedSub;
+window.__setProfileSub=setProfileSub;
+window.__openCreate=openCreate;
+window.__selectMode=selectMode;
+window.__handleMedia=handleMedia;
+window.__clearMedia=clearMedia;
+window.__submitPost=submitPost;
+window.__openUser=openUser;
+window.__toggleFollow=toggleFollow;
+window.__startChat=startChat;
+window.__openComments=openComments;
+window.__handleCommentMedia=handleCommentMedia;
+window.__clearCommentMedia=clearCommentMedia;
+window.__postComment=postComment;
+window.__react=react;
+window.__deletePost=deletePost;
+window.__toggleSave=toggleSave;
+window.__openChat=openChat;
+window.__closeChat=closeChat;
+window.__sendChat=sendChat;
+window.__openCreateGroup=openCreateGroup;
+window.__submitGroup=submitGroup;
+window.__exploreSearch=exploreSearch;
+window.__exploreInput=exploreInput;
+window.__openEditProfile=openEditProfile;
+window.__handleAvatar=handleAvatar;
+window.__clearAvatar=clearAvatar;
+window.__setAvatarColor=setAvatarColor;
+window.__saveProfile=saveProfile;
+window.__openSettings=openSettings;
+window.__setBanner=setBanner;
+window.__handleBanner=handleBanner;
+window.__clearBanner=clearBanner;
+window.__changePass=changePass;
+window.__clearCache=clearCache;
+window.__enablePush=enablePush;
+window.__openNotif=openNotif;
+window.__handleNotif=handleNotif;
+window.__closeSheet=closeSheet;
+window.__logout=logout;
+window.__onChatFocus=onChatFocus;
+window.__toggleWinter=toggleWinter;
+
+/* ============ INIT ============ */
+function init(){
+  try {
+    if($('authWordmark')) $('authWordmark').innerHTML=wordmark(22);
+    if($('authCardWordmark')) $('authCardWordmark').innerHTML=wordmark(30);
+    if($('headerWordmark')) $('headerWordmark').innerHTML=wordmark(18);
+    applyTheme(); applyAccent(state.accent); setAuthTab('login');
+    setupKeyboard();
+    renderWinter();
+    if('serviceWorker' in navigator){
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
     }
-
-    function formatRelativeTime(iso) {
-        if (!iso) return 'Только что';
-        const d = new Date(iso);
-        if (Number.isNaN(d.getTime())) return iso;
-        const diffMin = Math.floor((Date.now() - d.getTime()) / 60000);
-        if (diffMin < 1) return 'Только что';
-        if (diffMin < 60) return `${diffMin} мин назад`;
-        const diffH = Math.floor(diffMin / 60);
-        if (diffH < 24) return `${diffH} ч назад`;
-        return d.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' });
-    }
-
-    function resolveMediaUrl(url) {
-        if (!url) return '';
-        if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) return url;
-        return `${API_BASE}${url.startsWith('/') ? '' : '/'}${url}`;
-    }
-
-    function applyAccentColor(hex) {
-        if (!hex) return;
-        document.documentElement.style.setProperty('--accent', hex);
-        localStorage.setItem('sfera_accent', hex);
-    }
-
-    function renderAvatarInner(userObj) {
-        const name = userObj.display_name || userObj.username || 'S';
-        if (userObj.avatar_url) {
-            return `<img src="${esc(resolveMediaUrl(userObj.avatar_url))}" alt="${esc(name)}" class="w-full h-full object-cover">`;
-        }
-        return esc(name[0].toUpperCase());
-    }
-
-    function applyBannerElement(el, bannerUrl, bannerStyle) {
-        if (bannerUrl) {
-            el.style.background = `url("${resolveMediaUrl(bannerUrl)}") center/cover no-repeat`;
-        } else {
-            el.style.background = bannerStyle || BANNER_GRADIENTS[0];
-        }
-    }
-
-    function applyTheme() {
-        document.documentElement.setAttribute('data-theme', currentTheme);
-        localStorage.setItem('sfera_theme', currentTheme);
-        const isDark = currentTheme === 'dark';
-        const icon = isDark
-            ? '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="6.34" y1="17.66" x2="4.93" y2="19.07"/><line x1="19.07" y1="4.93" x2="17.66" y2="6.34"/></svg>'
-            : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-        document.querySelectorAll('.theme-icon-slot').forEach(el => el.innerHTML = icon);
-    }
-
-    function toggleTheme() {
-        currentTheme = currentTheme === 'light' ? 'dark' : 'light';
-        applyTheme();
-    }
-
-    async function refreshNotificationsBadge() {
-        if (!authToken) return [];
-        try {
-            const res = await apiRequest('/api/notifications');
-            const badge = document.getElementById('notifBadge');
-            const count = res.unread_count || 0;
-            if (count > 0) {
-                badge.textContent = count > 99 ? '99+' : String(count);
-                badge.classList.remove('hidden');
-            } else {
-                badge.classList.add('hidden');
-            }
-            return res.notifications || [];
-        } catch (_) {
-            return [];
-        }
-    }
-
-    async function openNotifSheet() {
-        document.getElementById('notifSheet').classList.add('open');
-        const box = document.getElementById('notifSheetList');
-        box.innerHTML = `<div class="text-xs text-center py-6" style="color: var(--text-secondary);">Загрузка...</div>`;
-        const list = await refreshNotificationsBadge();
-        if (!list.length) {
-            box.innerHTML = `<div class="p-4 rounded-2xl text-xs text-center" style="background: var(--bg-card-subtle); color: var(--text-secondary);">Новых уведомлений пока нет.</div>`;
-            return;
-        }
-        box.innerHTML = list.map(n => `
-            <div onclick="handleNotificationClick('${esc(n.type)}', '${esc(n.actor_username)}', ${n.ref_id || 0})" class="p-3.5 rounded-2xl cursor-pointer transition border"
-                style="background: ${n.is_read ? 'var(--bg-card-subtle)' : 'rgba(16, 185, 129, 0.12)'}; border-color: ${n.is_read ? 'transparent' : 'var(--accent)'};">
-                <div class="text-xs font-medium leading-relaxed">${esc(n.text)}</div>
-                <div class="text-[10px] mt-1" style="color: var(--text-secondary);">${formatRelativeTime(n.created_at)}</div>
-            </div>
-        `).join('');
-
-        try {
-            await apiRequest('/api/notifications/read', { method: 'POST' });
-            document.getElementById('notifBadge').classList.add('hidden');
-        } catch (_) {}
-    }
-
-    function handleNotificationClick(type, actorUsername, refId) {
-        closeSheet('notifSheet');
-        if (type === 'message') {
-            switchTab('chats');
-        } else if (type === 'comment' && refId) {
-            openCommentsSheet(refId);
-        } else if (actorUsername) {
-            openUserProfileSheet(actorUsername);
-        }
-    }
-
-    function switchTab(tab, focusSearch = false) {
-        currentTab = tab;
-        if (tab !== 'chats') stopChatPolling();
-
-        document.querySelectorAll('.page-tab').forEach(sec => sec.classList.add('hidden'));
-        document.getElementById('tab-' + tab).classList.remove('hidden');
-        document.getElementById('homeFeedTabsBar').classList.toggle('hidden', tab !== 'home');
-
-        document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
-            const active = btn.getAttribute('data-nav') === tab;
-            btn.style.color = active ? 'var(--accent)' : 'var(--text-secondary)';
+    if(state.token){
+      apiRequest('/api/me')
+        .then(function(res){
+          state.user=res.user||null;
+          if(!state.user) throw new Error('no user');
+          state.saved=(function(){ try { return JSON.parse(sGet('sfera_saved_ids_'+state.user.username)||'[]'); } catch(_){ return []; } })();
+          enterApp();
+        })
+        .catch(function(){
+          state.token=''; sRem('sfera_token');
         });
-
-        if (tab === 'home') renderHome();
-        if (tab === 'explore') {
-            onExploreSearchInput();
-            if (focusSearch) setTimeout(() => document.getElementById('exploreSearchInput').focus(), 100);
-        }
-        if (tab === 'chats') {
-            if (!activeChatId) loadChatsList();
-        }
-        if (tab === 'profile') renderProfilePage();
     }
-
-    function setFeedSubTab(sub) {
-        currentFeedSub = sub;
-        document.querySelectorAll('.feed-subtab').forEach(btn => {
-            const active = btn.getAttribute('data-ftab') === sub;
-            btn.style.color = active ? 'var(--text-primary)' : 'var(--text-secondary)';
-            btn.querySelector('.tab-underline').classList.toggle('hidden', !active);
-        });
-        renderFeedCards();
-    }
-
-    function renderHome() {
-        if (currentUser) {
-            const mini = document.getElementById('composerMiniAvatar');
-            mini.style.background = currentUser.avatar_color || 'var(--accent)';
-            mini.innerHTML = renderAvatarInner(currentUser);
-        }
-        renderSpheresBar();
-        setFeedSubTab(currentFeedSub);
-    }
-
-    function renderSpheresBar() {
-        const bar = document.getElementById('spheresStoryBar');
-        const spherePosts = serverPosts.filter(p => (p.content || '').startsWith('[Сфера 24ч]'));
-
-        const addBtn = `
-            <button onclick="openCreateSheet('sphere')" class="flex flex-col items-center gap-1.5 shrink-0">
-                <div class="relative w-14 h-14 rounded-full flex items-center justify-center border" style="background: var(--bg-card-subtle); border-color: var(--border-subtle); color: var(--text-secondary);">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                    <span class="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full flex items-center justify-center text-white text-xs font-bold border-2" style="background: var(--accent); border-color: var(--bg-app);">+</span>
-                </div>
-                <span class="text-[11px] font-medium" style="color: var(--text-secondary);">Ваш момент</span>
-            </button>
-        `;
-
-        const realSpheresHtml = spherePosts.map(p => {
-            const name = p.display_name || p.username;
-            const color = p.avatar_color || 'var(--accent-violet)';
-            return `
-                <button onclick="openUserProfileSheet('${esc(p.username)}')" class="flex flex-col items-center gap-1.5 shrink-0">
-                    <div class="w-14 h-14 rounded-full p-[2.5px]" style="border: 2px solid var(--accent);">
-                        <div class="w-full h-full rounded-full overflow-hidden flex items-center justify-center text-white font-bold text-sm" style="background: ${esc(color)};">
-                            ${renderAvatarInner(p)}
-                        </div>
-                    </div>
-                    <span class="text-[11px] font-medium max-w-[64px] truncate">${esc(name)}</span>
-                </button>
-            `;
-        }).join('');
-
-        bar.innerHTML = addBtn + realSpheresHtml;
-    }
-
-    function buildPostHtml(p) {
-        const name = p.display_name || p.username;
-        const isMine = currentUser && p.username === currentUser.username;
-        const isSphere = (p.content || '').startsWith('[Сфера 24ч]');
-        const cleanText = isSphere ? p.content.replace(/^\[Сфера 24ч\]\s*/, '') : (p.content || '');
-        const isSaved = savedIds.includes(p.id);
-        const avatarColor = p.avatar_color || 'var(--accent)';
-
-        let mediaHtml = '';
-        if (p.media_url) {
-            const fullUrl = resolveMediaUrl(p.media_url);
-            if (p.media_type === 'video') {
-                mediaHtml = `<div class="mt-3 rounded-2xl overflow-hidden bg-black"><video src="${esc(fullUrl)}" controls playsinline class="w-full max-h-[380px] object-contain"></video></div>`;
-            } else {
-                mediaHtml = `<div class="mt-3 rounded-2xl overflow-hidden"><img src="${esc(fullUrl)}" alt="Медиа" class="w-full max-h-[380px] object-cover" loading="lazy"></div>`;
-            }
-        }
-
-        const liked = p.user_reaction === 1;
-        const disliked = p.user_reaction === -1;
-
-        return `
-            <article class="sfera-card p-4">
-                <div class="flex items-start justify-between gap-2 mb-2.5">
-                    <div class="flex items-center gap-3 cursor-pointer" onclick="openUserProfileSheet('${esc(p.username)}')">
-                        <div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center text-white font-bold text-sm shrink-0" style="background: ${esc(avatarColor)};">
-                            ${renderAvatarInner(p)}
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <span class="font-bold text-[15px]">${esc(name)}</span>
-                                <span class="text-xs font-semibold" style="color: var(--text-secondary);">@${esc(p.username)}</span>
-                            </div>
-                            <div class="text-[11px] mt-0.5" style="color: var(--text-secondary);">
-                                ${formatRelativeTime(p.created_at)} · ${isSphere ? 'Сфера 24ч' : 'Публично'}
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        ${isMine ? `<button onclick="deleteServerPost(${p.id})" class="px-2.5 py-1 rounded-full text-[11px] font-semibold text-rose-500" style="background: var(--bg-card-subtle);">Удалить</button>` : ''}
-                        <button onclick="toggleSavePost(${p.id})" class="p-1.5 rounded-full" style="color: ${isSaved ? 'var(--accent)' : 'var(--text-secondary)'};" title="Сохранить">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                        </button>
-                    </div>
-                </div>
-
-                ${cleanText ? `<p class="text-[14px] leading-relaxed whitespace-pre-wrap break-words cursor-pointer" onclick="openUserProfileSheet('${esc(p.username)}')" style="color: var(--text-primary);">${esc(cleanText)}</p>` : ''}
-                ${mediaHtml}
-
-                <div class="pt-2.5 mt-3 border-t flex items-center justify-between gap-2" style="border-color: var(--border-subtle);">
-                    <div class="flex items-center gap-2">
-                        <button onclick="reactPost(${p.id}, 1)" class="px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition border"
-                            style="${liked
-                                ? 'background: rgba(16, 185, 129, 0.14); border-color: var(--accent); color: var(--accent);'
-                                : 'background: var(--bg-card-subtle); border-color: transparent; color: var(--text-secondary);'}">
-                            <span>Лайк</span>
-                            <span>${p.likes_count || 0}</span>
-                        </button>
-
-                        <button onclick="reactPost(${p.id}, -1)" class="px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition border"
-                            style="${disliked
-                                ? 'background: rgba(244, 63, 94, 0.14); border-color: #F43F5E; color: #F43F5E;'
-                                : 'background: var(--bg-card-subtle); border-color: transparent; color: var(--text-secondary);'}">
-                            <span>Дизлайк</span>
-                            <span>${p.dislikes_count || 0}</span>
-                        </button>
-                    </div>
-
-                    <button onclick="openCommentsSheet(${p.id})" class="px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5" style="background: var(--bg-card-subtle); color: var(--text-secondary);">
-                        <span>Комментарии</span>
-                        <span>${p.comments_count || 0}</span>
-                    </button>
-                </div>
-            </article>
-        `;
-    }
-
-    function renderFeedCards() {
-        const listEl = document.getElementById('feedCardsList');
-        let list = [...serverPosts];
-        if (currentFeedSub === 'popular') {
-            list.sort((a, b) => (b.likes_count || 0) - (a.likes_count || 0));
-        } else if (currentFeedSub === 'following') {
-            list = list.filter(p => p.author_followed || (currentUser && p.username === currentUser.username));
-        }
-
-        listEl.innerHTML = list.length
-            ? list.map(buildPostHtml).join('')
-            : `<div class="sfera-card p-6 text-center text-xs" style="color: var(--text-secondary);">Публикаций пока нет.</div>`;
-    }
-
-    async function reactPost(postId, value) {
-        try {
-            await apiRequest(`/api/posts/${postId}/react`, {
-                method: 'POST',
-                body: JSON.stringify({ value })
-            });
-            await fetchServerPosts();
-            renderFeedCards();
-            if (currentTab === 'explore') onExploreSearchInput();
-            if (currentTab === 'profile') renderProfilePage();
-        } catch (err) {
-            showToast(err.message);
-        }
-    }
-
-    async function deleteServerPost(postId) {
-        try {
-            await apiRequest(`/api/posts/${postId}`, { method: 'DELETE' });
-            await fetchServerPosts();
-            renderHome();
-            if (currentTab === 'profile') renderProfilePage();
-            showToast('Публикация удалена');
-        } catch (err) {
-            showToast(err.message);
-        }
-    }
-
-    function toggleSavePost(postId) {
-        if (savedIds.includes(postId)) {
-            savedIds = savedIds.filter(id => id !== postId);
-            showToast('Убрано из сохранённого');
-        } else {
-            savedIds.push(postId);
-            showToast('Добавлено в сохранённое');
-        }
-        localStorage.setItem('sfera_saved_ids', JSON.stringify(savedIds));
-        renderFeedCards();
-        if (currentTab === 'profile') renderProfilePage();
-    }
-
-    async function openUserProfileSheet(username) {
-        if (!username) return;
-        if (currentUser && username === currentUser.username) {
-            closeSheet('userProfileSheet');
-            switchTab('profile');
-            return;
-        }
-        try {
-            const res = await apiRequest(`/api/users/${encodeURIComponent(username)}`);
-            activePublicUser = res.user;
-            const u = activePublicUser;
-            applyBannerElement(document.getElementById('pubUserBanner'), u.banner_url, u.banner_style);
-            const avEl = document.getElementById('pubUserAvatar');
-            avEl.style.background = u.avatar_color || 'var(--accent)';
-            avEl.innerHTML = renderAvatarInner(u);
-
-            document.getElementById('pubUserName').textContent = u.display_name || u.username;
-            document.getElementById('pubUserHandle').textContent = `@${u.username}`;
-            document.getElementById('pubUserBio').textContent = u.bio || 'Пользователь пока не добавил описание.';
-            document.getElementById('pubUserPostsCount').textContent = u.posts_count || 0;
-            document.getElementById('pubUserFollowersCount').textContent = u.followers_count || 0;
-            document.getElementById('pubUserFollowingCount').textContent = u.following_count || 0;
-            updateFollowButtonUI(Boolean(u.is_following));
-
-            const userPosts = serverPosts.filter(p => p.username === u.username);
-            document.getElementById('pubUserPostsList').innerHTML = userPosts.length
-                ? userPosts.map(buildPostHtml).join('')
-                : `<div class="p-4 rounded-2xl text-center text-xs" style="background: var(--bg-card-subtle); color: var(--text-secondary);">Публикаций пока нет</div>`;
-
-            document.getElementById('userProfileSheet').classList.add('open');
-        } catch (err) {
-            showToast(err.message);
-        }
-    }
-
-    function updateFollowButtonUI(isFollowing) {
-        const btn = document.getElementById('btnFollowUser');
-        if (isFollowing) {
-            btn.textContent = 'Вы подписаны';
-            btn.style.background = 'var(--bg-card-subtle)';
-            btn.style.color = 'var(--text-primary)';
-        } else {
-            btn.textContent = 'Подписаться';
-            btn.style.background = 'var(--accent)';
-            btn.style.color = '#FFFFFF';
-        }
-    }
-
-    async function toggleFollowPublicUser() {
-        if (!activePublicUser) return;
-        try {
-            const res = await apiRequest(`/api/users/${encodeURIComponent(activePublicUser.username)}/follow`, { method: 'POST' });
-            activePublicUser.is_following = res.following;
-            activePublicUser.followers_count = res.followers_count;
-            updateFollowButtonUI(res.following);
-            document.getElementById('pubUserFollowersCount').textContent = res.followers_count;
-            await fetchServerPosts();
-            showToast(res.following ? `Подписка на @${activePublicUser.username}` : `Отписка от @${activePublicUser.username}`);
-        } catch (err) {
-            showToast(err.message);
-        }
-    }
-
-    async function startChatWithPublicUser() {
-        if (!activePublicUser) return;
-        const uname = activePublicUser.username;
-        closeSheet('userProfileSheet');
-        try {
-            const chat = await apiRequest('/api/chats/direct', {
-                method: 'POST',
-                body: JSON.stringify({ username: uname })
-            });
-            switchTab('chats');
-            openChatRoom(chat.chat_id, chat.title, chat.is_group ? 'Группа' : `@${chat.peer_username}`, chat.avatar_color, chat.avatar_url);
-        } catch (err) {
-            showToast(err.message);
-        }
-    }
-
-    async function openCommentsSheet(postId) {
-        activeCommentsPostId = postId;
-        clearCommentMedia();
-        document.getElementById('commentsSheetList').innerHTML = `<div class="text-xs text-center py-6" style="color: var(--text-secondary);">Загрузка...</div>`;
-        document.getElementById('commentsSheet').classList.add('open');
-        await loadComments(postId);
-    }
-
-    function handleCommentMediaSelect(input) {
-        const file = input.files && input.files[0];
-        if (!file) return;
-        selectedCommentMediaFile = file;
-        const url = URL.createObjectURL(file);
-        const box = document.getElementById('commentMediaPreviewContent');
-        box.innerHTML = file.type.startsWith('video/')
-            ? `<video src="${url}" controls class="w-full max-h-[160px] bg-black object-contain"></video>`
-            : `<img src="${url}" alt="Предпросмотр" class="w-full max-h-[160px] object-cover">`;
-        document.getElementById('commentMediaPreviewWrap').classList.remove('hidden');
-    }
-
-    function clearCommentMedia() {
-        selectedCommentMediaFile = null;
-        const inp = document.getElementById('commentMediaInput');
-        if (inp) inp.value = '';
-        document.getElementById('commentMediaPreviewWrap').classList.add('hidden');
-        document.getElementById('commentMediaPreviewContent').innerHTML = '';
-    }
-
-    async function loadComments(postId) {
-        const box = document.getElementById('commentsSheetList');
-        try {
-            const res = await apiRequest(`/api/posts/${postId}/comments`);
-            const list = res.comments || [];
-            if (!list.length) {
-                box.innerHTML = `<div class="text-xs text-center py-6" style="color: var(--text-secondary);">Пока нет комментариев. Напишите первый!</div>`;
-                return;
-            }
-            box.innerHTML = list.map(c => {
-                let cMedia = '';
-                if (c.media_url) {
-                    const fullUrl = resolveMediaUrl(c.media_url);
-                    cMedia = c.media_type === 'video'
-                        ? `<div class="mt-2 rounded-xl overflow-hidden bg-black"><video src="${esc(fullUrl)}" controls playsinline class="w-full max-h-[220px] object-contain"></video></div>`
-                        : `<div class="mt-2 rounded-xl overflow-hidden"><img src="${esc(fullUrl)}" alt="Медиа" class="w-full max-h-[220px] object-cover" loading="lazy"></div>`;
-                }
-                return `
-                    <div class="p-3.5 rounded-2xl" style="background: var(--bg-card-subtle);">
-                        <div class="flex items-center justify-between mb-1">
-                            <button onclick="closeSheet('commentsSheet'); openUserProfileSheet('${esc(c.username)}')" class="text-xs font-bold">${esc(c.display_name || c.username)} <span class="font-normal opacity-70">@${esc(c.username)}</span></button>
-                            <span class="text-[11px]" style="color: var(--text-secondary);">${formatRelativeTime(c.created_at)}</span>
-                        </div>
-                        ${c.content ? `<p class="text-xs leading-relaxed whitespace-pre-wrap">${esc(c.content)}</p>` : ''}
-                        ${cMedia}
-                    </div>
-                `;
-            }).join('');
-        } catch (err) {
-            box.innerHTML = `<div class="text-xs text-center py-6 text-rose-500">${esc(err.message)}</div>`;
-        }
-    }
-
-    async function postNewComment() {
-        const input = document.getElementById('newCommentInput');
-        const content = input.value.trim();
-        if ((!content && !selectedCommentMediaFile) || !activeCommentsPostId) return;
-        const btn = document.getElementById('btnSendComment');
-        btn.disabled = true;
-        try {
-            let media_url = null;
-            let media_type = null;
-            if (selectedCommentMediaFile) {
-                const fd = new FormData();
-                fd.append('file', selectedCommentMediaFile);
-                const up = await apiRequest('/api/upload?width=1200', { method: 'POST', body: fd });
-                media_url = up.url;
-                media_type = up.media_type;
-            }
-            await apiRequest(`/api/posts/${activeCommentsPostId}/comments`, {
-                method: 'POST',
-                body: JSON.stringify({ content, media_url, media_type })
-            });
-            input.value = '';
-            clearCommentMedia();
-            await loadComments(activeCommentsPostId);
-            await fetchServerPosts();
-            renderFeedCards();
-        } catch (err) {
-            showToast(err.message);
-        } finally {
-            btn.disabled = false;
-        }
-    }
-
-    async function loadChatsList() {
-        document.getElementById('chatsListContainer').classList.remove('hidden');
-        document.getElementById('chatRoomContainer').classList.add('hidden');
-        activeChatId = null;
-        stopChatPolling();
-
-        const box = document.getElementById('chatThreadsList');
-        try {
-            const res = await apiRequest('/api/chats');
-            const list = res.chats || [];
-            if (!list.length) {
-                box.innerHTML = `<div class="sfera-card p-6 text-center text-xs" style="color: var(--text-secondary);">Чатов пока нет. Откройте профиль пользователя или создайте группу.</div>`;
-                return;
-            }
-            box.innerHTML = list.map(c => `
-                <div onclick="openChatRoom(${c.id}, '${esc(c.title)}', '${c.is_group ? `Группа · ${c.members_count} уч.` : `@${esc(c.peer_username)}`}', '${esc(c.avatar_color)}', '${esc(c.avatar_url)}')" class="sfera-card p-3.5 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] transition">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-11 h-11 rounded-full overflow-hidden flex items-center justify-center text-white font-bold text-sm shrink-0" style="background: ${esc(c.avatar_color)};">
-                            ${renderAvatarInner({ display_name: c.title, avatar_url: c.avatar_url })}
-                        </div>
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-2">
-                                <span class="font-bold text-sm truncate">${esc(c.title)}</span>
-                                <span class="text-[11px] shrink-0" style="color: var(--text-secondary);">${formatRelativeTime(c.last_time)}</span>
-                            </div>
-                            <div class="text-xs truncate mt-0.5" style="color: var(--text-secondary);">${esc(c.last_message)}</div>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        } catch (err) {
-            box.innerHTML = `<div class="sfera-card p-5 text-center text-xs text-rose-500">${esc(err.message)}</div>`;
-        }
-    }
-
-    async function openCreateGroupSheet() {
-        document.getElementById('groupTitleInput').value = '';
-        let users = allUsersCache;
-        if (!users.length) {
-            try {
-                const res = await apiRequest('/api/users/search?q=');
-                users = res.users || [];
-                allUsersCache = users;
-            } catch (_) {}
-        }
-        const checklist = document.getElementById('groupUsersChecklist');
-        const candidates = users.filter(u => !currentUser || u.id !== currentUser.id);
-        checklist.innerHTML = candidates.length
-            ? candidates.map(u => `
-                <label class="flex items-center gap-2.5 p-2.5 rounded-xl cursor-pointer" style="background: var(--bg-card-subtle);">
-                    <input type="checkbox" class="group-user-cb w-4 h-4" value="${esc(u.username)}">
-                    <span class="text-xs font-semibold">${esc(u.display_name || u.username)} <span class="opacity-65">@${esc(u.username)}</span></span>
-                </label>
-            `).join('')
-            : `<div class="text-xs" style="color: var(--text-secondary);">Других пользователей пока нет.</div>`;
-        document.getElementById('createGroupSheet').classList.add('open');
-    }
-
-    async function submitCreateGroup() {
-        const title = document.getElementById('groupTitleInput').value.trim();
-        const usernames = Array.from(document.querySelectorAll('.group-user-cb:checked')).map(cb => cb.value);
-        if (!title) {
-            showToast('Введите название группы');
-            return;
-        }
-        try {
-            const res = await apiRequest('/api/chats/group', {
-                method: 'POST',
-                body: JSON.stringify({ title, usernames })
-            });
-            closeSheet('createGroupSheet');
-            await loadChatsList();
-            openChatRoom(res.chat_id, res.title, `Группа · ${res.members_count} уч.`, '#10B981', '');
-            showToast('Группа создана');
-        } catch (err) {
-            showToast(err.message);
-        }
-    }
-
-    async function openChatRoom(chatId, title, subtitle, avatarColor, avatarUrl) {
-        activeChatId = chatId;
-        document.getElementById('chatsListContainer').classList.add('hidden');
-        document.getElementById('chatRoomContainer').classList.remove('hidden');
-
-        const avEl = document.getElementById('chatRoomAvatar');
-        avEl.style.background = avatarColor || 'var(--accent)';
-        avEl.innerHTML = renderAvatarInner({ display_name: title, avatar_url: avatarUrl });
-
-        document.getElementById('chatRoomName').textContent = title;
-        document.getElementById('chatRoomSub').textContent = subtitle || '';
-
-        await loadChatMessages(true);
-        stopChatPolling();
-        chatPollTimer = setInterval(() => loadChatMessages(false), 5000);
-    }
-
-    function stopChatPolling() {
-        if (chatPollTimer) { clearInterval(chatPollTimer); chatPollTimer = null; }
-    }
-
-    function closeChatRoom() {
-        stopChatPolling();
-        activeChatId = null;
-        loadChatsList();
-    }
-
-    async function loadChatMessages(scrollBottom) {
-        if (!activeChatId) return;
-        const box = document.getElementById('chatRoomMessages');
-        try {
-            const res = await apiRequest(`/api/chats/${activeChatId}/messages`);
-            const msgs = res.messages || [];
-            if (!msgs.length) {
-                box.innerHTML = `<div class="text-xs text-center py-8" style="color: var(--text-secondary);">Напишите первое сообщение</div>`;
-                return;
-            }
-            box.innerHTML = msgs.map(m => {
-                const out = currentUser && m.sender_username === currentUser.username;
-                return `
-                    <div class="flex ${out ? 'justify-end' : 'justify-start'}">
-                        <div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed ${out ? 'text-white' : ''}"
-                            style="${out ? 'background: var(--accent);' : 'background: var(--bg-card-subtle);'}">
-                            ${!out ? `<div class="text-[10px] font-bold opacity-75 mb-0.5">${esc(m.sender_name || m.sender_username)}</div>` : ''}
-                            <div class="whitespace-pre-wrap break-words">${esc(m.content)}</div>
-                            <div class="text-[9px] mt-1 opacity-75 text-right">${formatRelativeTime(m.created_at)}</div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-            if (scrollBottom) box.scrollTop = box.scrollHeight;
-        } catch (_) {}
-    }
-
-    async function sendChatMessage() {
-        const input = document.getElementById('chatMsgInput');
-        const content = input.value.trim();
-        if (!content || !activeChatId) return;
-        const btn = document.getElementById('btnSendChatMsg');
-        btn.disabled = true;
-        try {
-            await apiRequest(`/api/chats/${activeChatId}/messages`, {
-                method: 'POST',
-                body: JSON.stringify({ content })
-            });
-            input.value = '';
-            await loadChatMessages(true);
-        } catch (err) {
-            showToast(err.message);
-        } finally {
-            btn.disabled = false;
-        }
-    }
-
-    async function onExploreSearchInput() {
-        const q = (document.getElementById('exploreSearchInput').value || '').trim().toLowerCase();
-        try {
-            const res = await apiRequest(`/api/users/search?q=${encodeURIComponent(q)}`);
-            allUsersCache = res.users || [];
-        } catch (_) {}
-
-        document.getElementById('foundUsersList').innerHTML = allUsersCache.length
-            ? allUsersCache.map(u => `
-                <div onclick="openUserProfileSheet('${esc(u.username)}')" class="sfera-card p-3 flex items-center justify-between gap-3 cursor-pointer">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-10 h-10 rounded-full overflow-hidden flex items-center justify-center text-white font-bold text-sm shrink-0" style="background: ${esc(u.avatar_color || 'var(--accent)')};">
-                            ${renderAvatarInner(u)}
-                        </div>
-                        <div class="min-w-0">
-                            <div class="font-bold text-xs truncate">${esc(u.display_name || u.username)}</div>
-                            <div class="text-[11px] truncate" style="color: var(--text-secondary);">@${esc(u.username)} · Постов: ${u.posts_count || 0}</div>
-                        </div>
-                    </div>
-                    <span class="text-[11px] font-bold px-2.5 py-1 rounded-full" style="background: var(--bg-card-subtle); color: var(--accent);">Профиль</span>
-                </div>
-            `).join('')
-            : `<div class="sfera-card p-4 text-center text-xs" style="color: var(--text-secondary);">Пользователи не найдены.</div>`;
-
-        const filteredPosts = serverPosts.filter(p =>
-            !q ||
-            (p.content || '').toLowerCase().includes(q) ||
-            (p.username || '').toLowerCase().includes(q) ||
-            (p.display_name || '').toLowerCase().includes(q)
-        );
-        document.getElementById('explorePostsList').innerHTML = filteredPosts.length
-            ? filteredPosts.map(buildPostHtml).join('')
-            : `<div class="sfera-card p-5 text-center text-xs" style="color: var(--text-secondary);">Публикаций не найдено.</div>`;
-    }
-
-    function updateHeaderUserAvatar() {
-        if (!currentUser) return;
-        const topBtn = document.getElementById('topProfileBtn');
-        topBtn.style.background = currentUser.avatar_color || 'var(--accent-violet)';
-        topBtn.innerHTML = currentUser.avatar_url
-            ? `<img src="${esc(resolveMediaUrl(currentUser.avatar_url))}" alt="Профиль" class="w-full h-full object-cover">`
-            : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
-    }
-
-    function renderProfilePage() {
-        if (!currentUser) return;
-        applyBannerElement(document.getElementById('profBanner'), currentUser.banner_url, currentUser.banner_style);
-        const avEl = document.getElementById('profAvatar');
-        avEl.style.background = currentUser.avatar_color || 'var(--accent)';
-        avEl.innerHTML = renderAvatarInner(currentUser);
-
-        document.getElementById('profDisplayName').textContent = currentUser.display_name || currentUser.username;
-        document.getElementById('profUsernameRow').textContent = `@${currentUser.username}`;
-        document.getElementById('profBioText').textContent = currentUser.bio || 'Описание профиля пока не заполнено.';
-
-        const mine = serverPosts.filter(p => p.username === currentUser.username);
-        document.getElementById('profPostsCount').textContent = mine.length;
-        document.getElementById('profFollowersCount').textContent = currentUser.followers_count || 0;
-        document.getElementById('profFollowingCount').textContent = currentUser.following_count || 0;
-        setProfileSubTab(currentProfSub);
-    }
-
-    function setProfileSubTab(sub) {
-        currentProfSub = sub;
-        document.querySelectorAll('.prof-subtab').forEach(btn => {
-            const active = btn.getAttribute('data-ptab') === sub;
-            btn.style.color = active ? 'var(--text-primary)' : 'var(--text-secondary)';
-            btn.querySelector('.ptab-line').classList.toggle('hidden', !active);
-        });
-        const list = sub === 'saved'
-            ? serverPosts.filter(p => savedIds.includes(p.id))
-            : serverPosts.filter(p => currentUser && p.username === currentUser.username);
-        document.getElementById('profileSubContent').innerHTML = list.length
-            ? list.map(buildPostHtml).join('')
-            : `<div class="sfera-card p-5 text-center text-xs" style="color: var(--text-secondary);">Пусто</div>`;
-    }
-
-    function openEditProfileSheet() {
-        if (!currentUser) return;
-        document.getElementById('editNameInput').value = currentUser.display_name || '';
-        document.getElementById('editBioInput').value = currentUser.bio || '';
-        document.getElementById('oldPassInput').value = '';
-        document.getElementById('newPassInput').value = '';
-        document.getElementById('pushStatusText').textContent = '';
-
-        editSelectedAccent = currentUser.accent_color || localStorage.getItem('sfera_accent') || '#10B981';
-        editSelectedAvatarColor = currentUser.avatar_color || AVATAR_COLORS[0];
-        editSelectedBanner = currentUser.banner_style || BANNER_GRADIENTS[0];
-        editAvatarFile = null;
-        editBannerFile = null;
-        editKeepAvatarUrl = currentUser.avatar_url || '';
-        editKeepBannerUrl = currentUser.banner_url || '';
-
-        document.getElementById('avatarImgPreviewBox').classList.toggle('hidden', !editKeepAvatarUrl);
-        document.getElementById('btnClearAvatarImg').classList.toggle('hidden', !editKeepAvatarUrl);
-        if (editKeepAvatarUrl) document.getElementById('avatarImgPreview').src = resolveMediaUrl(editKeepAvatarUrl);
-
-        document.getElementById('bannerImgPreviewBox').classList.toggle('hidden', !editKeepBannerUrl);
-        document.getElementById('btnClearBannerImg').classList.toggle('hidden', !editKeepBannerUrl);
-        if (editKeepBannerUrl) document.getElementById('bannerImgPreview').src = resolveMediaUrl(editKeepBannerUrl);
-
-        renderAppearanceSwatches();
-        document.getElementById('editProfileSheet').classList.add('open');
-    }
-
-    function handleAvatarFileSelect(input) {
-        const file = input.files && input.files[0];
-        if (!file) return;
-        editAvatarFile = file;
-        document.getElementById('avatarImgPreview').src = URL.createObjectURL(file);
-        document.getElementById('avatarImgPreviewBox').classList.remove('hidden');
-        document.getElementById('btnClearAvatarImg').classList.remove('hidden');
-    }
-
-    function clearAvatarImage() {
-        editAvatarFile = null;
-        editKeepAvatarUrl = '';
-        document.getElementById('avatarFileInput').value = '';
-        document.getElementById('avatarImgPreviewBox').classList.add('hidden');
-        document.getElementById('btnClearAvatarImg').classList.add('hidden');
-    }
-
-    function handleBannerFileSelect(input) {
-        const file = input.files && input.files[0];
-        if (!file) return;
-        editBannerFile = file;
-        document.getElementById('bannerImgPreview').src = URL.createObjectURL(file);
-        document.getElementById('bannerImgPreviewBox').classList.remove('hidden');
-        document.getElementById('btnClearBannerImg').classList.remove('hidden');
-    }
-
-    function clearBannerImage() {
-        editBannerFile = null;
-        editKeepBannerUrl = '';
-        document.getElementById('bannerFileInput').value = '';
-        document.getElementById('bannerImgPreviewBox').classList.add('hidden');
-        document.getElementById('btnClearBannerImg').classList.add('hidden');
-    }
-
-    function renderAppearanceSwatches() {
-        document.getElementById('accentColorSwatches').innerHTML = ACCENT_COLORS.map(c => `
-            <button type="button" onclick="editSelectedAccent='${c}'; applyAccentColor('${c}'); renderAppearanceSwatches();" class="swatch-btn ${editSelectedAccent === c ? 'active' : ''}" style="background: ${c};"></button>
-        `).join('');
-
-        document.getElementById('avatarColorSwatches').innerHTML = AVATAR_COLORS.map(c => `
-            <button type="button" onclick="editSelectedAvatarColor='${c}'; renderAppearanceSwatches();" class="swatch-btn ${editSelectedAvatarColor === c ? 'active' : ''}" style="background: ${c};"></button>
-        `).join('');
-
-        document.getElementById('bannerSwatches').innerHTML = BANNER_GRADIENTS.map(g => `
-            <button type="button" onclick="editSelectedBanner='${g}'; clearBannerImage(); renderAppearanceSwatches();" class="h-10 rounded-xl border-2 transition ${editSelectedBanner === g && !editKeepBannerUrl && !editBannerFile ? 'scale-105' : ''}" style="background: ${g}; border-color: ${editSelectedBanner === g && !editKeepBannerUrl && !editBannerFile ? 'var(--text-primary)' : 'transparent'};"></button>
-        `).join('');
-    }
-
-    async function saveProfileChanges() {
-        const display_name = document.getElementById('editNameInput').value.trim();
-        const bio = document.getElementById('editBioInput').value.trim();
-        if (!display_name) { showToast('Имя не может быть пустым'); return; }
-        const btn = document.getElementById('btnSaveProfile');
-        btn.disabled = true;
-        try {
-            let finalAvatarUrl = editKeepAvatarUrl;
-            let finalBannerUrl = editKeepBannerUrl;
-
-            if (editAvatarFile) {
-                const fd = new FormData();
-                fd.append('file', editAvatarFile);
-                const up = await apiRequest('/api/upload?width=300', { method: 'POST', body: fd });
-                finalAvatarUrl = up.url;
-            }
-            if (editBannerFile) {
-                const fd = new FormData();
-                fd.append('file', editBannerFile);
-                const up = await apiRequest('/api/upload?width=1600', { method: 'POST', body: fd });
-                finalBannerUrl = up.url;
-            }
-
-            const res = await apiRequest('/api/me', {
-                method: 'PATCH',
-                body: JSON.stringify({
-                    display_name,
-                    bio,
-                    avatar_color: editSelectedAvatarColor,
-                    avatar_url: finalAvatarUrl,
-                    banner_style: editSelectedBanner,
-                    banner_url: finalBannerUrl,
-                    accent_color: editSelectedAccent
-                })
-            });
-            currentUser = res.user;
-            applyAccentColor(currentUser.accent_color || editSelectedAccent);
-            updateHeaderUserAvatar();
-            closeSheet('editProfileSheet');
-            await fetchServerPosts();
-            renderProfilePage();
-            showToast('Настройки сохранены');
-        } catch (err) {
-            showToast(err.message);
-        } finally {
-            btn.disabled = false;
-        }
-    }
-
-    async function submitChangePassword() {
-        const old_password = document.getElementById('oldPassInput').value;
-        const new_password = document.getElementById('newPassInput').value;
-        if (!old_password || new_password.length < 6) {
-            showToast('Введите текущий пароль и новый (от 6 символов)');
-            return;
-        }
-        const btn = document.getElementById('btnChangePass');
-        btn.disabled = true;
-        try {
-            await apiRequest('/api/me/password', {
-                method: 'POST',
-                body: JSON.stringify({ old_password, new_password })
-            });
-            document.getElementById('oldPassInput').value = '';
-            document.getElementById('newPassInput').value = '';
-            showToast('Пароль успешно изменён');
-        } catch (err) {
-            showToast(err.message);
-        } finally {
-            btn.disabled = false;
-        }
-    }
-
-    function urlBase64ToUint8Array(base64String) {
-        const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
-        const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
-        const rawData = window.atob(base64);
-        const out = new Uint8Array(rawData.length);
-        for (let i = 0; i < rawData.length; ++i) out[i] = rawData.charCodeAt(i);
-        return out;
-    }
-
-    async function enablePushNotifications() {
-        const statusEl = document.getElementById('pushStatusText');
-        if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
-            statusEl.textContent = 'Браузер не поддерживает Web Push.';
-            return;
-        }
-        const perm = await Notification.requestPermission();
-        if (perm !== 'granted') {
-            statusEl.textContent = 'Разрешение на уведомления не выдано.';
-            return;
-        }
-        try {
-            const cfg = await apiRequest('/api/config');
-            if (!cfg.vapid_public_key) {
-                statusEl.textContent = 'На сервере не задан VAPID_PUBLIC_KEY.';
-                return;
-            }
-            const reg = await navigator.serviceWorker.ready;
-            const sub = await reg.pushManager.subscribe({
-                userVisibleOnly: true,
-                applicationServerKey: urlBase64ToUint8Array(cfg.vapid_public_key)
-            });
-            const jsonSub = sub.toJSON();
-            await apiRequest('/api/push/subscribe', {
-                method: 'POST',
-                body: JSON.stringify({
-                    endpoint: jsonSub.endpoint,
-                    p256dh: jsonSub.keys.p256dh,
-                    auth: jsonSub.keys.auth
-                })
-            });
-            statusEl.textContent = 'Фоновые уведомления включены!';
-            showToast('Уведомления подключены');
-        } catch (err) {
-            statusEl.textContent = err.message;
-        }
-    }
-
-    function openCreateSheet(mode = 'post') {
-        selectCreateMode(mode === 'sphere' ? 'sphere' : 'post');
-        document.getElementById('createSheet').classList.add('open');
-        if (mode === 'media') setTimeout(() => document.getElementById('mediaFileInput').click(), 220);
-    }
-
-    function closeSheet(id) {
-        document.getElementById(id).classList.remove('open');
-    }
-
-    function selectCreateMode(mode) {
-        createMode = mode;
-        document.querySelectorAll('.create-mode-pill').forEach(btn => {
-            const active = btn.getAttribute('data-cmode') === mode;
-            btn.style.background = active ? 'rgba(16, 185, 129, 0.14)' : 'var(--bg-card-subtle)';
-            btn.style.borderColor = active ? 'var(--accent)' : 'transparent';
-        });
-    }
-
-    function handleMediaFileSelect(input) {
-        const file = input.files && input.files[0];
-        if (!file) return;
-        selectedMediaFile = file;
-        const url = URL.createObjectURL(file);
-        const box = document.getElementById('mediaPreviewContent');
-        box.innerHTML = file.type.startsWith('video/')
-            ? `<video src="${url}" controls class="w-full max-h-[220px] bg-black object-contain"></video>`
-            : `<img src="${url}" alt="Предпросмотр" class="w-full max-h-[220px] object-cover">`;
-        document.getElementById('mediaPreviewWrap').classList.remove('hidden');
-    }
-
-    function clearSelectedMedia() {
-        selectedMediaFile = null;
-        document.getElementById('mediaFileInput').value = '';
-        document.getElementById('mediaPreviewWrap').classList.add('hidden');
-        document.getElementById('mediaPreviewContent').innerHTML = '';
-    }
-
-    async function submitNewPost() {
-        const rawText = document.getElementById('createTextarea').value.trim();
-        if (!rawText && !selectedMediaFile) { showToast('Добавьте текст, фото или видео'); return; }
-        const content = createMode === 'sphere' ? `[Сфера 24ч] ${rawText}` : rawText;
-        const btn = document.getElementById('btnPublishSubmit');
-        btn.disabled = true;
-        try {
-            let media_url = null;
-            let media_type = null;
-            if (selectedMediaFile) {
-                const fd = new FormData();
-                fd.append('file', selectedMediaFile);
-                const up = await apiRequest('/api/upload?width=1600', { method: 'POST', body: fd });
-                media_url = up.url;
-                media_type = up.media_type;
-            }
-            await apiRequest('/api/posts', {
-                method: 'POST',
-                body: JSON.stringify({ content, media_url, media_type })
-            });
-            document.getElementById('createTextarea').value = '';
-            clearSelectedMedia();
-            closeSheet('createSheet');
-            await fetchServerPosts();
-            switchTab('home');
-            showToast('Опубликовано');
-        } catch (err) {
-            showToast(err.message);
-        } finally {
-            btn.disabled = false;
-        }
-    }
-
-    function setAuthTab(tab) {
-        const isLogin = tab === 'login';
-        document.getElementById('btnTabLogin').style.background = isLogin ? 'var(--bg-card)' : 'transparent';
-        document.getElementById('btnTabReg').style.background = !isLogin ? 'var(--bg-card)' : 'transparent';
-        document.getElementById('formLogin').classList.toggle('hidden', !isLogin);
-        document.getElementById('formReg').classList.toggle('hidden', isLogin);
-    }
-
-    function checkUsernameAvailability() {
-        const clean = document.getElementById('regUser').value.trim().replace(/^@+/, '').toLowerCase();
-        const st = document.getElementById('regUserStatus');
-        if (!clean) { st.textContent = ''; return false; }
-        if (!/^[a-z0-9_]{3,24}$/.test(clean)) {
-            st.style.color = '#F43F5E';
-            st.textContent = 'Только латиница a-z, цифры и _ (3–24 символа)';
-            return false;
-        }
-        if (RESERVED_USERNAMES.includes(clean)) {
-            st.style.color = '#F43F5E';
-            st.textContent = `Юзернейм @${clean} зарезервирован`;
-            return false;
-        }
-        st.style.color = 'var(--accent)';
-        st.textContent = `@${clean} доступен`;
-        return true;
-    }
-
-    async function requestEmailCode() {
-        const errEl = document.getElementById('regErr');
-        const infoEl = document.getElementById('regCodeInfo');
-        errEl.textContent = '';
-        infoEl.textContent = '';
-        if (!checkUsernameAvailability()) { errEl.textContent = 'Сначала укажите корректный @username.'; return; }
-        const username = document.getElementById('regUser').value.trim().replace(/^@+/, '').toLowerCase();
-        const email = document.getElementById('regEmail').value.trim();
-        if (!email) { errEl.textContent = 'Укажите email.'; return; }
-        const btn = document.getElementById('btnSendCode');
-        btn.disabled = true;
-        try {
-            const res = await apiRequest('/api/register/send-code', {
-                method: 'POST',
-                body: JSON.stringify({ email, username })
-            });
-            infoEl.textContent = res.message || 'Код отправлен';
-            if (res.dev_code) document.getElementById('regCode').value = res.dev_code;
-        } catch (err) {
-            errEl.textContent = err.message;
-        } finally {
-            btn.disabled = false;
-        }
-    }
-
-    async function submitRegister() {
-        const errEl = document.getElementById('regErr');
-        errEl.textContent = '';
-        if (!checkUsernameAvailability()) { errEl.textContent = 'Проверьте @username.'; return; }
-        const username = document.getElementById('regUser').value.trim().replace(/^@+/, '').toLowerCase();
-        const display_name = document.getElementById('regName').value.trim() || username;
-        const email = document.getElementById('regEmail').value.trim();
-        const code = document.getElementById('regCode').value.trim();
-        const password = document.getElementById('regPass').value;
-        if (!email || !code || password.length < 6) {
-            errEl.textContent = 'Заполните email, код и пароль (от 6 символов).';
-            return;
-        }
-        const btn = document.getElementById('btnSubmitReg');
-        btn.disabled = true;
-        try {
-            const res = await apiRequest('/api/register', {
-                method: 'POST',
-                body: JSON.stringify({ email, username, password, code, display_name })
-            });
-            authToken = res.token;
-            localStorage.setItem('sfera_token', authToken);
-            await enterAuthorizedApp(res.user);
-            showToast(`Добро пожаловать, @${res.user.username}`);
-        } catch (err) {
-            errEl.textContent = err.message;
-        } finally {
-            btn.disabled = false;
-        }
-    }
-
-    async function submitLogin() {
-        const errEl = document.getElementById('loginErr');
-        errEl.textContent = '';
-        const login = document.getElementById('loginUser').value.trim();
-        const password = document.getElementById('loginPass').value;
-        if (!login || !password) { errEl.textContent = 'Введите логин и пароль.'; return; }
-        const btn = document.getElementById('btnSubmitLogin');
-        btn.disabled = true;
-        try {
-            const res = await apiRequest('/api/login', {
-                method: 'POST',
-                body: JSON.stringify({ login, password })
-            });
-            authToken = res.token;
-            localStorage.setItem('sfera_token', authToken);
-            await enterAuthorizedApp(res.user);
-            showToast(`Вход выполнен: @${res.user.username}`);
-        } catch (err) {
-            errEl.textContent = err.message;
-        } finally {
-            btn.disabled = false;
-        }
-    }
-
-    async function logoutAccount() {
-        stopChatPolling();
-        if (notifPollTimer) { clearInterval(notifPollTimer); notifPollTimer = null; }
-        try { await apiRequest('/api/logout', { method: 'POST' }); } catch (_) {}
-        authToken = '';
-        currentUser = null;
-        serverPosts = [];
-        localStorage.removeItem('sfera_token');
-        document.getElementById('mainAppView').classList.add('hidden');
-        document.getElementById('authView').classList.remove('hidden');
-        setAuthTab('login');
-    }
-
-    async function fetchServerPosts() {
-        const res = await apiRequest('/api/posts');
-        serverPosts = res.posts || [];
-    }
-
-    async function enterAuthorizedApp(userObj) {
-        currentUser = userObj;
-        if (currentUser.accent_color) applyAccentColor(currentUser.accent_color);
-        document.getElementById('authView').classList.add('hidden');
-        document.getElementById('mainAppView').classList.remove('hidden');
-        updateHeaderUserAvatar();
-        await fetchServerPosts();
-        await refreshNotificationsBadge();
-        if (notifPollTimer) clearInterval(notifPollTimer);
-        notifPollTimer = setInterval(refreshNotificationsBadge, 12000);
-        switchTab('home');
-    }
-
-    if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
-
-    applyTheme();
-    applyAccentColor(localStorage.getItem('sfera_accent') || '#10B981');
-    setAuthTab('login');
-
-    if (authToken) {
-        apiRequest('/api/me')
-            .then(res => enterAuthorizedApp(res.user))
-            .catch(() => {
-                authToken = '';
-                localStorage.removeItem('sfera_token');
-            });
-    }
+  } catch(e){ console.error('Init error', e); }
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+else init();
+
+})();
 </script>
 </body>
 </html>
